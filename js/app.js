@@ -32,7 +32,8 @@
   }
 
   var fullAddress = S.address.street + ", " + S.address.postalCode + " " + S.address.city;
-  var ll = S.geo.lat + "," + S.geo.lng;
+  var placeQuery = S.name + ", " + fullAddress;
+  var dest = S.geo ? S.geo.lat + "," + S.geo.lng : placeQuery;
 
   /* ---------- static (language-independent) parts ---------- */
   function renderStatic() {
@@ -42,10 +43,13 @@
     ["hero-address", "dir-address", "c-address"].forEach(function (id) { $(id).textContent = fullAddress; });
     $("year").textContent = new Date().getFullYear();
 
-    $("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(ll) + "&z=17&output=embed";
-    $("nav-google").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ll);
-    $("nav-apple").href = "https://maps.apple.com/?daddr=" + encodeURIComponent(ll) + "&q=" + encodeURIComponent(S.name);
-    $("nav-waze").href = "https://waze.com/ul?ll=" + encodeURIComponent(ll) + "&navigate=yes";
+    $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+    $("nav-google").href = S.googleMapsUrl ||
+      "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest);
+    $("nav-apple").href = "https://maps.apple.com/?daddr=" + encodeURIComponent(dest) + "&q=" + encodeURIComponent(S.name);
+    $("nav-waze").href = S.geo
+      ? "https://waze.com/ul?ll=" + encodeURIComponent(dest) + "&navigate=yes"
+      : "https://waze.com/ul?q=" + encodeURIComponent(fullAddress) + "&navigate=yes";
 
     if (S.phone) {
       $("cta-call").href = $("c-phone").href = "tel:" + digits(S.phone);
@@ -70,6 +74,8 @@
       if (l[2] !== "mail") { a.target = "_blank"; a.rel = "noopener"; }
       social.appendChild(a);
     });
+    if (!links.length) $("social-block").hidden = true;
+    if (!S.hours) $("hours-block").hidden = $("status").hidden = true;
 
     $("copy-address").addEventListener("click", function () {
       var btn = this;
@@ -165,6 +171,7 @@
   }
 
   function renderHours() {
+    if (!S.hours) return;
     var now = madridNow();
     var table = $("hours");
     table.innerHTML = "";
@@ -205,7 +212,7 @@
   function injectSchema() {
     var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     var spec = [];
-    Object.keys(S.hours).forEach(function (d) {
+    Object.keys(S.hours || {}).forEach(function (d) {
       (S.hours[d] || []).forEach(function (s) {
         spec.push({ "@type": "OpeningHoursSpecification", dayOfWeek: dayNames[d], opens: s[0], closes: s[1] });
       });
@@ -224,8 +231,9 @@
         addressRegion: S.address.region,
         addressCountry: S.address.country,
       },
-      geo: { "@type": "GeoCoordinates", latitude: S.geo.lat, longitude: S.geo.lng },
-      openingHoursSpecification: spec,
+      geo: S.geo ? { "@type": "GeoCoordinates", latitude: S.geo.lat, longitude: S.geo.lng } : undefined,
+      hasMap: S.googleMapsUrl || undefined,
+      openingHoursSpecification: spec.length ? spec : undefined,
     };
     var sc = document.createElement("script");
     sc.type = "application/ld+json";
