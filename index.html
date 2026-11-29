@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de productos rusos y ucranianos · Alicante</title>
+  <meta name="description" content="Tienda de productos rusos y ucranianos en Alicante. Русские и украинские продукты в Аликанте. Українські продукти в Аліканте.">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="brand" href="#top">
+        <img class="brand__logo" id="logo" src="img/logo.svg" alt="">
+        <span class="brand__name" data-store="name"></span>
+      </a>
+      <nav class="nav" aria-label="Menu">
+        <a href="#assortment" data-i18n="navAssortment">Productos</a>
+        <a href="#directions" data-i18n="navDirections">Cómo llegar</a>
+        <a href="#contacts" data-i18n="navContacts">Contacto</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma / Язык / Мова">
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="uk">UA</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <img class="hero__logo" id="hero-logo" src="img/logo.svg" alt="">
+        <div>
+          <h1 class="hero__title" data-store="name"></h1>
+          <p class="hero__tagline" id="tagline"></p>
+          <p class="status" id="status"></p>
+          <p class="hero__address"><span aria-hidden="true">📍</span> <span id="hero-address"></span></p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#directions" data-i18n="ctaDirections">Cómo llegar</a>
+            <a class="btn" id="cta-call" href="#"><span aria-hidden="true">📞</span> <span data-i18n="ctaCall">Llamar</span></a>
+            <a class="btn btn--wa" id="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assortment">
+      <div class="wrap">
+        <h2 data-i18n="assortmentTitle">Nuestros productos</h2>
+        <p class="note" data-i18n="assortmentNote"></p>
+        <div class="grid" id="assortment-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="directions">
+      <div class="wrap">
+        <h2 data-i18n="directionsTitle">Cómo llegar</h2>
+        <p class="landmark"><span aria-hidden="true">📍</span> <strong id="dir-address"></strong><br><span id="landmark"></span></p>
+
+        <div class="map">
+          <iframe id="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="navlinks">
+          <a class="btn btn--primary" id="nav-google" target="_blank" rel="noopener"><span aria-hidden="true">🧭</span> <span data-i18n="openGoogle">Google Maps</span></a>
+          <a class="btn" id="nav-apple" target="_blank" rel="noopener"><span data-i18n="openApple">Apple Maps</span></a>
+          <a class="btn" id="nav-waze" target="_blank" rel="noopener"><span data-i18n="openWaze">Waze</span></a>
+        </div>
+
+        <h3 data-i18n="stepByStep">Paso a paso</h3>
+        <ol class="steps" id="steps"></ol>
+
+        <h3 data-i18n="transportTitle">Transporte y aparcamiento</h3>
+        <ul class="transport" id="transport"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap contacts">
+        <div>
+          <h2 data-i18n="contactsTitle">Contacto y horario</h2>
+          <dl class="info">
+            <dt data-i18n="address">Dirección</dt>
+            <dd>
+              <span id="c-address"></span><br>
+              <button type="button" class="link" id="copy-address" data-i18n="copy">Copiar dirección</button>
+            </dd>
+            <dt data-i18n="phone" id="c-phone-label">Teléfono</dt>
+            <dd id="c-phone-wrap"><a id="c-phone" href="#"></a></dd>
+          </dl>
+          <h3 data-i18n="writeUs">Escríbanos</h3>
+          <div class="social" id="social"></div>
+        </div>
+        <div>
+          <h3 data-i18n="hours">Horario</h3>
+          <table class="hours" id="hours"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong data-store="name"></strong> · <span data-i18n="footer"></span></p>
+      <p>© <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
