@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "cf-image": {
+      "commit": "f53383149ae3dec1a6bda2527133e3741bd843b0",
+      "computedHash": "6705aab7caedb4cd898fe51b8a3e7923431a376958f646afa813e5d1956ff6ca",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/level-3-image-generator/SKILL.md",
+      "source": "hassancs91/claude-image-generation",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "installMode": "copy",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
