@@ -44,7 +44,7 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .header__inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; min-width: 0; }
 .brand__logo { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
-.brand__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand__name { font-family: "Ruslan Display", Georgia, serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .02em; color: #a8352b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav { display: flex; gap: 20px; margin-left: auto; }
 .nav a { text-decoration: none; color: var(--text); font-weight: 500; }
 .nav a:hover { color: var(--accent); }
@@ -65,7 +65,7 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .hero { padding: 40px 0 48px; background: linear-gradient(180deg, var(--bg-alt), var(--bg)); }
 .hero__inner { display: flex; align-items: center; gap: 36px; }
 .hero__logo { width: 180px; height: 180px; object-fit: contain; flex-shrink: 0; border-radius: 20px; background: #fff; box-shadow: var(--shadow); padding: 10px; }
-.hero__title { font-size: clamp(1.9rem, 6vw, 3rem); color: var(--primary); }
+.hero__title { font-family: "Ruslan Display", Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 6vw, 3rem); color: var(--primary); }
 .hero__tagline { font-size: 1.2rem; margin: 0 0 12px; color: var(--muted); }
 .hero__address { margin: 8px 0 18px; font-weight: 500; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; }
