@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEREMOK · Tienda online</title>
+  <meta name="description" content="TEREMOK — tienda online de productos rusos y ucranianos en Alicante con entrega a domicilio.">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="shop">
+  <header class="header">
+    <div class="wrap header__inner">
+      <button type="button" class="iconbtn only-mobile" id="open-cats" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/logo.svg" alt="">
+        <span class="brand__name">TEREMOK</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <input type="search" id="search" autocomplete="off">
+      </form>
+      <div class="lang" role="group" aria-label="Idioma / Язык / Мова">
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="uk">UA</button>
+      </div>
+      <button type="button" class="cartbtn" id="open-cart">
+        <span aria-hidden="true">🛒</span>
+        <span class="cartbtn__sum" id="cart-sum">0,00 €</span>
+        <span class="cartbtn__count" id="cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap shop__layout">
+    <aside class="cats" id="cats" aria-label="Categorías">
+      <div class="cats__head only-mobile">
+        <strong data-t="allCategories"></strong>
+        <button type="button" class="iconbtn" id="close-cats" aria-label="✕">✕</button>
+      </div>
+      <nav id="cat-tree"></nav>
+    </aside>
+
+    <section class="shop__main" id="view-catalog">
+      <div id="home-blocks"></div>
+      <div class="listhead">
+        <h1 id="list-title"></h1>
+        <div class="listhead__tools">
+          <span class="muted" id="list-count"></span>
+          <select id="brand-filter" aria-label="Brand"></select>
+          <select id="sort" aria-label="Sort"></select>
+        </div>
+      </div>
+      <div class="products" id="products"></div>
+      <p class="empty" id="empty" hidden data-t="nothingFound"></p>
+    </section>
+
+    <section class="shop__main" id="view-checkout" hidden>
+      <a href="#" class="back" id="back-to-shop" data-t="backToShop"></a>
+      <h1 data-t="checkout"></h1>
+      <div class="checkout">
+        <form id="checkout-form" class="form" novalidate>
+          <fieldset>
+            <legend data-t="howToGet"></legend>
+            <div class="seg">
+              <label><input type="radio" name="method" value="delivery" checked> <span data-t="delivery"></span></label>
+              <label><input type="radio" name="method" value="pickup"> <span data-t="pickup"></span></label>
+            </div>
+            <div id="delivery-fields">
+              <label class="fld"><span data-t="street"></span><input name="street" autocomplete="street-address" required></label>
+              <div class="row2">
+                <label class="fld"><span data-t="postal"></span><input name="postal" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></label>
+                <label class="fld"><span data-t="city"></span><input name="city" autocomplete="address-level2" value="Alicante" required></label>
+              </div>
+              <p class="hint" id="zone-hint"></p>
+            </div>
+            <p class="hint" id="pickup-hint" hidden></p>
+            <div class="row2">
+              <label class="fld"><span data-t="date"></span><input type="date" name="date" required></label>
+              <label class="fld"><span data-t="time"></span><select name="slot" id="slot"></select></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-t="contacts"></legend>
+            <label class="fld"><span data-t="name"></span><input name="name" autocomplete="name" required></label>
+            <div class="row2">
+              <label class="fld"><span data-t="phone"></span><input type="tel" name="phone" autocomplete="tel" required></label>
+              <label class="fld"><span>E-mail</span><input type="email" name="email" autocomplete="email"></label>
+            </div>
+            <label class="fld"><span data-t="comment"></span><textarea name="comment" rows="2"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-t="payment"></legend>
+            <label class="pay"><input type="radio" name="pay" value="online" checked>
+              <span><strong data-t="payOnline"></strong><br><small class="muted">Visa · Mastercard · Apple Pay · Google Pay</small></span></label>
+            <label class="pay"><input type="radio" name="pay" value="courier">
+              <span><strong data-t="payCourier"></strong><br><small class="muted" data-t="payCourierNote"></small></span></label>
+          </fieldset>
+
+          <label class="check"><input type="checkbox" name="terms" required> <span data-t="terms"></span></label>
+          <p class="error" id="form-error" hidden></p>
+          <button class="btn btn--primary btn--wide" type="submit" id="submit-order"></button>
+        </form>
+
+        <aside class="summary" id="summary"></aside>
+      </div>
+    </section>
+
+    <section class="shop__main" id="view-done" hidden>
+      <div class="done">
+        <div class="done__icon">✅</div>
+        <h1 data-t="thanks"></h1>
+        <p id="done-text"></p>
+        <a class="btn btn--primary" href="shop.html" data-t="backToShop"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- корзина -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cart" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 data-t="cart"></h2>
+      <button type="button" class="iconbtn" id="close-cart" aria-label="✕">✕</button>
+    </div>
+    <div class="drawer__body" id="cart-items"></div>
+    <div class="drawer__foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- быстрый просмотр -->
+  <dialog class="quick" id="quick"></dialog>
+
+  <footer class="footer">
+    <div class="wrap footer__cols">
+      <p><strong>TEREMOK</strong> · C. José Gutiérrez Petén, 45, 03004 Alicante</p>
+      <p class="footer__links">
+        <a href="index.html" data-t="aboutShop"></a>
+        <a href="legal.html#delivery" data-t="deliveryTerms"></a>
+        <a href="legal.html#privacy" data-t="privacy"></a>
+        <a href="legal.html#legal">Aviso legal</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/shop.js"></script>
+</body>
+</html>

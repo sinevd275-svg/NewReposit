@@ -1,6 +1,8 @@
 /* Тексты интерфейса на трёх языках. Данные магазина — в config.js */
 window.I18N = {
   es: {
+    navShop: "Tienda online",
+    ctaShop: "Pedir a domicilio",
     htmlLang: "es",
     langName: "Español",
     navAssortment: "Productos",
@@ -33,6 +35,8 @@ window.I18N = {
     footer: "Productos rusos y ucranianos en Alicante",
   },
   ru: {
+    navShop: "Интернет-магазин",
+    ctaShop: "Заказать с доставкой",
     htmlLang: "ru",
     langName: "Русский",
     navAssortment: "Товары",
@@ -65,6 +69,8 @@ window.I18N = {
     footer: "Русские и украинские продукты в Аликанте",
   },
   uk: {
+    navShop: "Інтернет-магазин",
+    ctaShop: "Замовити з доставкою",
     htmlLang: "uk",
     langName: "Українська",
     navAssortment: "Товари",
