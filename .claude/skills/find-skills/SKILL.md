@@ -30,6 +30,8 @@ The Skills CLI (`npx skills`) is the package manager for the open agent skills e
 
 **Browse skills at:** https://skills.sh/
 
+**Cloud sessions of this project:** outbound traffic goes through a proxy that Node's built-in `fetch` ignores, so `npx skills find` silently returns "No skills found". Always run it as `NODE_USE_ENV_PROXY=1 npx skills find <query>` (the environment allows `skills.sh` and `www.skills.sh`).
+
 ## How to Help Users Find Skills
 
 ### Step 1: Understand What They Need
