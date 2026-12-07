@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "cf-image": {
+      "commit": "f53383149ae3dec1a6bda2527133e3741bd843b0",
+      "computedHash": "6705aab7caedb4cd898fe51b8a3e7923431a376958f646afa813e5d1956ff6ca",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/level-3-image-generator/SKILL.md",
+      "source": "hassancs91/claude-image-generation",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
