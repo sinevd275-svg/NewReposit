@@ -30,7 +30,7 @@ body {
   line-height: 1.55;
   color: var(--text);
   background: var(--pattern), var(--bg);
-  background-size: auto, 720px auto;
+  background-size: auto, 512px auto;
   -webkit-text-size-adjust: 100%;
 }
 img { max-width: 100%; display: block; }
@@ -65,7 +65,7 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .lang button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 
 @media (max-width: 760px) {
-  body { background-size: auto, 480px auto; }
+  body { background-size: auto, 384px auto; }
   .nav { display: none; }
   .lang { margin-left: auto; }
 }
