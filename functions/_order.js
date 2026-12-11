@@ -49,7 +49,7 @@ export const itemName = (i) => i.p.name.ru + (i.p.unit === "kg" ? ` (${String(i.
 
 export function orderText(o, title) {
   const lines = [
-    title,
+    (catalog.demo ? "🧪 ТЕСТ (прототип сайта) · " : "") + title,
     "",
     ...o.items.map((i) => `• ${itemName(i)}${i.p.unit === "kg" ? "" : " × " + i.qty} — ${eur(i.sum)}`),
     "",

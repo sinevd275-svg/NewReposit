@@ -6,6 +6,7 @@
   var LANGS = ["es", "ru", "uk"];
   var T = {
     es: {
+      demoBanner: "Versión de demostración: los productos y precios son de ejemplo. Los pedidos no son reales.",
       search: "Buscar productos…", allCategories: "Todas las categorías", all: "Todos los productos",
       offers: "Ofertas de la semana", news: "Novedades", allBrands: "Todas las marcas",
       sortPopular: "Destacados", sortPriceAsc: "Precio: de menor a mayor", sortPriceDesc: "Precio: de mayor a menor", sortName: "Nombre A–Z",
@@ -24,11 +25,12 @@
       fillAll: "Rellene los campos obligatorios.", belowMin: "La suma mínima para entrega es",
       thanks: "¡Gracias por su pedido!", doneText: "Le llamaremos para confirmar el pedido y la hora de entrega.",
       paidText: "Pago recibido. Le llamaremos para confirmar la hora de entrega.",
-      demoText: "Modo de prueba: el pago y el envío de pedidos se activarán al publicar el sitio.",
+      demoText: "Versión de demostración: el pago con tarjeta todavía no está conectado, así que este pedido no se ha pagado ni enviado.",
       sendError: "No se pudo enviar el pedido. Inténtelo de nuevo o llámenos.",
       aboutShop: "Sobre la tienda", deliveryTerms: "Entrega y devoluciones", privacy: "Privacidad"
     },
     ru: {
+      demoBanner: "Демо-версия: товары и цены для примера. Заказы не настоящие.",
       search: "Поиск товаров…", allCategories: "Все категории", all: "Все товары",
       offers: "Акции недели", news: "Новинки", allBrands: "Все бренды",
       sortPopular: "Рекомендуемые", sortPriceAsc: "Сначала дешевле", sortPriceDesc: "Сначала дороже", sortName: "По названию",
@@ -47,11 +49,12 @@
       fillAll: "Заполните обязательные поля.", belowMin: "Минимальная сумма для доставки —",
       thanks: "Спасибо за заказ!", doneText: "Мы позвоним, чтобы подтвердить заказ и время доставки.",
       paidText: "Оплата получена. Мы позвоним, чтобы подтвердить время доставки.",
-      demoText: "Тестовый режим: оплата и отправка заказов заработают после публикации сайта.",
+      demoText: "Демо-версия: оплата картой пока не подключена, поэтому этот заказ не оплачен и не отправлен.",
       sendError: "Не удалось отправить заказ. Попробуйте ещё раз или позвоните нам.",
       aboutShop: "О магазине", deliveryTerms: "Доставка и возврат", privacy: "Конфиденциальность"
     },
     uk: {
+      demoBanner: "Демо-версія: товари та ціни для прикладу. Замовлення не справжні.",
       search: "Пошук товарів…", allCategories: "Усі категорії", all: "Усі товари",
       offers: "Акції тижня", news: "Новинки", allBrands: "Усі бренди",
       sortPopular: "Рекомендовані", sortPriceAsc: "Спочатку дешевші", sortPriceDesc: "Спочатку дорожчі", sortName: "За назвою",
@@ -70,7 +73,7 @@
       fillAll: "Заповніть обов'язкові поля.", belowMin: "Мінімальна сума для доставки —",
       thanks: "Дякуємо за замовлення!", doneText: "Ми зателефонуємо, щоб підтвердити замовлення та час доставки.",
       paidText: "Оплату отримано. Ми зателефонуємо, щоб підтвердити час доставки.",
-      demoText: "Тестовий режим: оплата й надсилання замовлень запрацюють після публікації сайту.",
+      demoText: "Демо-версія: оплату карткою ще не підключено, тому це замовлення не сплачене й не надіслане.",
       sendError: "Не вдалося надіслати замовлення. Спробуйте ще раз або зателефонуйте нам.",
       aboutShop: "Про магазин", deliveryTerms: "Доставка та повернення", privacy: "Конфіденційність"
     }
@@ -431,6 +434,7 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    var db = $("demo-banner"); if (db) { db.hidden = !C.demo; db.textContent = t("demoBanner"); }
     document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     renderTools(); renderCartBadge(); renderCart(); route();

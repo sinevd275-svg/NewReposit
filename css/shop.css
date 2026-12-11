@@ -153,3 +153,5 @@
   .quick__media { aspect-ratio: 16 / 9; }
   .row2 { grid-template-columns: 1fr; gap: 0; }
 }
+
+.demo-banner { background: #a8352b; color: #fff; text-align: center; font-size: .85rem; font-weight: 600; padding: 6px 12px; }
