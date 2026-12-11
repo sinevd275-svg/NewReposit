@@ -6,6 +6,7 @@
   var LANGS = ["es", "ru", "uk"];
   var T = {
     es: {
+      navDirections: "Cómo llegar", navContacts: "Contacto y horario",
       demoBanner: "Versión de demostración: los productos y precios son de ejemplo. Los pedidos no son reales.",
       search: "Buscar productos…", allCategories: "Todas las categorías", all: "Todos los productos",
       offers: "Ofertas de la semana", news: "Novedades", allBrands: "Todas las marcas",
@@ -30,6 +31,7 @@
       aboutShop: "Sobre la tienda", deliveryTerms: "Entrega y devoluciones", privacy: "Privacidad"
     },
     ru: {
+      navDirections: "Как добраться", navContacts: "Контакты и часы работы",
       demoBanner: "Демо-версия: товары и цены для примера. Заказы не настоящие.",
       search: "Поиск товаров…", allCategories: "Все категории", all: "Все товары",
       offers: "Акции недели", news: "Новинки", allBrands: "Все бренды",
@@ -54,6 +56,7 @@
       aboutShop: "О магазине", deliveryTerms: "Доставка и возврат", privacy: "Конфиденциальность"
     },
     uk: {
+      navDirections: "Як дістатися", navContacts: "Контакти та години роботи",
       demoBanner: "Демо-версія: товари та ціни для прикладу. Замовлення не справжні.",
       search: "Пошук товарів…", allCategories: "Усі категорії", all: "Усі товари",
       offers: "Акції тижня", news: "Новинки", allBrands: "Усі бренди",
