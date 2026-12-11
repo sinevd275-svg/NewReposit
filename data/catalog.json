@@ -1,0 +1,49 @@
+{
+  "_comment": "КАТАЛОГ МАГАЗИНА. Цены в евроцентах (199 = 1,99 €). unit: pcs — штука, kg — на вес (цена за кг). oldPrice — старая цена для акции. new: true — бейдж «Новинка». Сейчас это ПРИМЕРЫ, замените на реальные товары.",
+  "_demo": "demo: true — режим прототипа: на сайте плашка «Демо», заказы в Telegram помечены как тестовые. Перед запуском поставить false.",
+  "demo": true,
+  "currency": "EUR",
+  "delivery": {
+    "_comment": "Зоны доставки по почтовым индексам. Всё это ПРИМЕРНЫЕ значения, уточнить у магазина.",
+    "minOrder": 2000,
+    "zones": [
+      { "id": "center", "name": { "es": "Alicante ciudad", "ru": "Аликанте, город", "uk": "Аліканте, місто" }, "postalPrefixes": ["0300", "0301"], "fee": 390, "freeFrom": 5000 },
+      { "id": "near", "name": { "es": "San Vicente, San Juan, El Campello", "ru": "Сан-Висенте, Сан-Хуан, Эль-Кампельо", "uk": "Сан-Вісенте, Сан-Хуан, Ель-Кампельо" }, "postalPrefixes": ["03550", "03560", "03690", "03110"], "fee": 590, "freeFrom": 7000 }
+    ],
+    "slots": ["10:00-13:00", "13:00-16:00", "16:00-19:00", "19:00-21:00"]
+  },
+  "categories": [
+    { "id": "dairy", "icon": "🥛", "name": { "es": "Lácteos", "ru": "Молочные продукты", "uk": "Молочні продукти" } },
+    { "id": "tvorog", "parent": "dairy", "name": { "es": "Requesón y kéfir", "ru": "Творог и кефир", "uk": "Сир і кефір" } },
+    { "id": "cheese", "parent": "dairy", "name": { "es": "Quesos", "ru": "Сыры", "uk": "Сири" } },
+    { "id": "meat", "icon": "🥓", "name": { "es": "Embutidos", "ru": "Колбасы и мясо", "uk": "Ковбаси та м'ясо" } },
+    { "id": "fish", "icon": "🐟", "name": { "es": "Pescado y caviar", "ru": "Рыба и икра", "uk": "Риба та ікра" } },
+    { "id": "pantry", "icon": "🥫", "name": { "es": "Despensa", "ru": "Бакалея", "uk": "Бакалія" } },
+    { "id": "grain", "parent": "pantry", "name": { "es": "Cereales y alforfón", "ru": "Крупы и гречка", "uk": "Крупи та гречка" } },
+    { "id": "canned", "parent": "pantry", "name": { "es": "Conservas", "ru": "Консервы", "uk": "Консерви" } },
+    { "id": "bakery", "icon": "🍞", "name": { "es": "Panadería", "ru": "Хлеб и выпечка", "uk": "Хліб і випічка" } },
+    { "id": "frozen", "icon": "🥟", "name": { "es": "Congelados", "ru": "Заморозка", "uk": "Заморожені" } },
+    { "id": "sweets", "icon": "🍬", "name": { "es": "Dulces", "ru": "Сладости", "uk": "Солодощі" } },
+    { "id": "drinks", "icon": "🥤", "name": { "es": "Bebidas", "ru": "Напитки", "uk": "Напої" } }
+  ],
+  "products": [
+    { "id": "p001", "cat": "tvorog", "brand": "Prostokvashino", "emoji": "🥛", "price": 349, "unit": "pcs", "pack": "500 g", "new": true, "name": { "es": "Requesón tvorog 9%", "ru": "Творог 9%", "uk": "Сир кисломолочний 9%" } },
+    { "id": "p002", "cat": "tvorog", "brand": "Galychyna", "emoji": "🥛", "price": 259, "oldPrice": 299, "unit": "pcs", "pack": "1 l", "name": { "es": "Kéfir 2,5%", "ru": "Кефир 2,5%", "uk": "Кефір 2,5%" } },
+    { "id": "p003", "cat": "cheese", "brand": "Komo", "emoji": "🧀", "price": 1490, "unit": "kg", "name": { "es": "Queso Rossiyskiy", "ru": "Сыр «Российский»", "uk": "Сир «Російський»" } },
+    { "id": "p004", "cat": "meat", "brand": "Alan", "emoji": "🥓", "price": 1890, "unit": "kg", "name": { "es": "Salchichón doktorskaya", "ru": "Колбаса «Докторская»", "uk": "Ковбаса «Лікарська»" } },
+    { "id": "p005", "cat": "meat", "brand": "Glob", "emoji": "🥓", "price": 1290, "oldPrice": 1490, "unit": "kg", "name": { "es": "Salo (tocino curado)", "ru": "Сало солёное", "uk": "Сало солоне" } },
+    { "id": "p006", "cat": "fish", "brand": "Santa Bremor", "emoji": "🐟", "price": 459, "unit": "pcs", "pack": "250 g", "name": { "es": "Arenque en aceite", "ru": "Сельдь в масле", "uk": "Оселедець в олії" } },
+    { "id": "p007", "cat": "fish", "brand": "Tunaicha", "emoji": "🍣", "price": 1590, "unit": "pcs", "pack": "100 g", "new": true, "name": { "es": "Caviar rojo de salmón", "ru": "Икра красная лососевая", "uk": "Ікра червона лососева" } },
+    { "id": "p008", "cat": "grain", "brand": "Uvelka", "emoji": "🌾", "price": 289, "unit": "pcs", "pack": "800 g", "name": { "es": "Alforfón", "ru": "Гречка ядрица", "uk": "Гречка" } },
+    { "id": "p009", "cat": "grain", "brand": "Mistral", "emoji": "🌾", "price": 219, "unit": "pcs", "pack": "500 g", "name": { "es": "Sémola de trigo", "ru": "Манная крупа", "uk": "Манна крупа" } },
+    { "id": "p010", "cat": "canned", "brand": "Kukhmaster", "emoji": "🥒", "price": 329, "oldPrice": 379, "unit": "pcs", "pack": "920 ml", "name": { "es": "Pepinillos en salmuera", "ru": "Огурцы маринованные", "uk": "Огірки мариновані" } },
+    { "id": "p011", "cat": "canned", "brand": "Torchyn", "emoji": "🥫", "price": 249, "unit": "pcs", "pack": "500 g", "name": { "es": "Caviar de calabacín", "ru": "Кабачковая икра", "uk": "Кабачкова ікра" } },
+    { "id": "p012", "cat": "bakery", "brand": "Teremok", "emoji": "🍞", "price": 299, "unit": "pcs", "pack": "700 g", "new": true, "name": { "es": "Pan de centeno Borodinsky", "ru": "Хлеб «Бородинский»", "uk": "Хліб «Бородинський»" } },
+    { "id": "p013", "cat": "frozen", "brand": "Sibirskaya", "emoji": "🥟", "price": 599, "unit": "pcs", "pack": "800 g", "name": { "es": "Pelmeni de carne", "ru": "Пельмени мясные", "uk": "Пельмені м'ясні" } },
+    { "id": "p014", "cat": "frozen", "brand": "Teremok", "emoji": "🥟", "price": 549, "oldPrice": 629, "unit": "pcs", "pack": "1 kg", "name": { "es": "Vareniki de patata", "ru": "Вареники с картошкой", "uk": "Вареники з картоплею" } },
+    { "id": "p015", "cat": "sweets", "brand": "Roshen", "emoji": "🍫", "price": 1190, "unit": "kg", "name": { "es": "Bombones a granel", "ru": "Конфеты развесные", "uk": "Цукерки вагові" } },
+    { "id": "p016", "cat": "sweets", "brand": "Korovka", "emoji": "🍬", "price": 359, "unit": "pcs", "pack": "250 g", "name": { "es": "Caramelos de leche", "ru": "Конфеты «Коровка»", "uk": "Цукерки «Корівка»" } },
+    { "id": "p017", "cat": "drinks", "brand": "Ochakovo", "emoji": "🥤", "price": 279, "unit": "pcs", "pack": "1,5 l", "name": { "es": "Kvas", "ru": "Квас", "uk": "Квас" } },
+    { "id": "p018", "cat": "drinks", "brand": "Borjomi", "emoji": "💧", "price": 239, "unit": "pcs", "pack": "0,5 l", "new": true, "name": { "es": "Agua mineral", "ru": "Минеральная вода", "uk": "Мінеральна вода" } }
+  ]
+}

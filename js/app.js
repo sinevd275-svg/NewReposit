@@ -38,8 +38,8 @@
   /* ---------- static (language-independent) parts ---------- */
   function renderStatic() {
     document.querySelectorAll('[data-store="name"]').forEach(function (n) { n.textContent = S.name; });
-    $("logo").src = $("hero-logo").src = S.logo;
-    $("logo").alt = $("hero-logo").alt = S.name;
+    $("hero-logo").src = S.logo;
+    $("hero-logo").alt = S.name;
     ["hero-address", "dir-address", "c-address"].forEach(function (id) { $(id).textContent = fullAddress; });
     $("year").textContent = new Date().getFullYear();
 

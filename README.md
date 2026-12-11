@@ -35,3 +35,36 @@
 Settings → Pages → Source: «Deploy from a branch» → выбрать ветку и папку `/ (root)` → Save.
 Через минуту сайт будет доступен по адресу `https://<аккаунт>.github.io/<репозиторий>/`.
 Позже можно подключить собственный домен там же.
+
+## Интернет-магазин (`shop.html`)
+
+Каталог, поиск, корзина, доставка и онлайн-оплата.
+
+| Что | Где |
+|---|---|
+| Товары, категории, цены (в центах), акции (`oldPrice`), новинки (`new`) | `data/catalog.json` |
+| Зоны доставки по индексам, стоимость, бесплатная доставка от суммы, минимальный заказ, интервалы времени | `data/catalog.json` → `delivery` |
+| Тексты магазина на 3 языках | `js/shop.js` → `T` |
+| Юридические страницы | `legal.html` (сейчас заготовки) |
+
+Фото товара: положите файл в `img/products/` и добавьте товару `"photo": "img/products/p001.jpg"`. Без фото показывается значок `emoji`.
+
+### Оплата и уведомления (нужен хостинг Cloudflare Pages)
+
+Серверная часть — в папке `functions/` (Cloudflare Pages Functions):
+
+- `POST /api/checkout` пересчитывает цены по каталогу и создаёт оплату в Stripe Checkout или, при оплате при получении, сразу шлёт заказ в Telegram;
+- `POST /api/stripe-webhook` после успешной оплаты шлёт заказ в Telegram.
+
+Переменные окружения в Cloudflare Pages (Settings → Environment variables):
+
+| Переменная | Откуда |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys (для теста `sk_test_…`) |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → endpoint `https://<сайт>/api/stripe-webhook`, событие `checkout.session.completed` |
+| `TELEGRAM_BOT_TOKEN` | создать бота у @BotFather |
+| `TELEGRAM_CHAT_ID` | id чата, куда присылать заказы |
+
+Apple Pay и Google Pay включаются в Stripe → Settings → Payment methods; для Apple Pay нужно подтвердить домен сайта там же.
+
+Без серверной части (GitHub Pages или локальный просмотр) магазин работает в тестовом режиме: заказ не отправляется. Локально каталог открывается только через сервер: `python3 -m http.server`.

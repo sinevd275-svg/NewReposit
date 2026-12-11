@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TEREMOK · Supermercado ruso y ucraniano en Alicante</title>
   <meta name="description" content="TEREMOK — supermercado de productos rusos y ucranianos en Alicante. Русские и украинские продукты в Аликанте. Українські продукти в Аліканте.">
-  <meta name="theme-color" content="#1f4d3a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#22401d">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="wrap header__inner">
       <a class="brand" href="#top">
-        <img class="brand__logo" id="logo" src="img/logo.svg" alt="">
-        <span class="brand__name" data-store="name"></span>
+        <img class="brand__word" src="img/logo-word.png" alt="Теремок · TEREMOK" width="500" height="120">
       </a>
       <nav class="nav" aria-label="Menu">
+        <a href="shop.html" class="nav__shop" data-i18n="navShop">Tienda online</a>
         <a href="#assortment" data-i18n="navAssortment">Productos</a>
         <a href="#directions" data-i18n="navDirections">Cómo llegar</a>
         <a href="#contacts" data-i18n="navContacts">Contacto</a>
@@ -32,14 +33,15 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero__inner">
-        <img class="hero__logo" id="hero-logo" src="img/logo.svg" alt="">
+        <img class="hero__logo" id="hero-logo" src="img/logo.png" alt="">
         <div>
           <h1 class="hero__title" data-store="name"></h1>
           <p class="hero__tagline" id="tagline"></p>
           <p class="status" id="status"></p>
           <p class="hero__address"><span aria-hidden="true">📍</span> <span id="hero-address"></span></p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="#directions" data-i18n="ctaDirections">Cómo llegar</a>
+            <a class="btn btn--primary" href="shop.html" data-i18n="ctaShop">Pedir a domicilio</a>
+            <a class="btn" href="#directions" data-i18n="ctaDirections">Cómo llegar</a>
             <a class="btn" id="cta-call" href="#"><span aria-hidden="true">📞</span> <span data-i18n="ctaCall">Llamar</span></a>
             <a class="btn btn--wa" id="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
           </div>
