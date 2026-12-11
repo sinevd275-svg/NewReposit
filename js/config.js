@@ -12,7 +12,7 @@ window.STORE = {
   name: "TEREMOK",
 
   // Логотип: положите файл в папку img/ (например, фото/скан вывески) и укажите путь.
-  logo: "img/logo.svg",
+  logo: "img/logo.png",
 
   // Адрес (из карточки Google Maps)
   address: {
