@@ -39,6 +39,7 @@
   /* ---------- static (language-independent) parts ---------- */
   function renderStatic() {
     document.querySelectorAll('[data-store="name"]').forEach(function (n) { n.textContent = S.name; });
+    document.querySelectorAll(".hero__title").forEach(function (n) { n.textContent = S.heroName || S.name; });
     $("hero-logo").src = S.logo;
     $("hero-logo").alt = S.name;
     ["hero-address", "dir-address", "c-address"].forEach(function (id) { $(id).textContent = fullAddress; });
