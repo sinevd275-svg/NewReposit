@@ -213,3 +213,7 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
   .header .nav a.nav__shop { background: #fff; border-color: #fff; color: var(--primary); }
 }
 .hero__logo { box-shadow: none; padding-left: 0; padding-right: 0; }
+
+/* большие экраны: шире контейнер */
+@media (min-width: 1400px) { .wrap { max-width: 1320px; padding: 0 24px; } }
+@media (min-width: 1800px) { .wrap { max-width: 1560px; } }
