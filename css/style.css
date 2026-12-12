@@ -220,7 +220,15 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 
 /* тёмные доски без дымки: светлый текст с тенью там, где он лежит прямо на фоне */
 .hero { background: none; }
-.hero__title, .hero__tagline, .hero__address,
 .section:not(.section--alt) > .wrap > h2, .section:not(.section--alt) > .wrap > .note {
   color: #fff8ec; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 12px rgba(0, 0, 0, .35);
 }
+
+/* блок с названием, адресом и кнопками: светлая карточка поверх досок */
+.hero__inner > div {
+  background: rgba(255, 249, 238, .94); border-radius: 18px; padding: 22px 26px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+.hero__title { color: var(--primary); }
+.hero__tagline { color: var(--muted); }
+@media (max-width: 640px) { .hero__inner > div { padding: 18px 16px; } }
