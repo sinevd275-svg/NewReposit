@@ -237,3 +237,4 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .hero__title { color: var(--primary); }
 .hero__tagline { color: var(--muted); }
 @media (max-width: 640px) { .hero__inner > div { padding: 18px 16px; } }
+.hero__title { font-weight: 800; }
