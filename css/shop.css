@@ -169,3 +169,6 @@
 .header .search input { border-color: transparent; }
 .header .cartbtn { background: #fff; color: var(--primary); }
 .header .cartbtn__count { background: #c8913f; }
+
+.badge--adult { left: auto; right: 10px; top: auto; bottom: 10px; background: #2a2622; }
+.agebox { border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; margin-bottom: 10px; background: var(--card); }

@@ -57,6 +57,7 @@ window.STORE = {
   // Короткое описание под названием
   tagline: {
     es: "Supermercado de comida rusa y ucraniana en Alicante",
+    en: "Russian and Ukrainian grocery store in Alicante",
     ru: "Супермаркет русских и украинских продуктов в Аликанте",
     uk: "Супермаркет українських та російських продуктів в Аліканте",
   },

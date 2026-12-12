@@ -24,6 +24,7 @@
       </form>
       <div class="lang" role="group" aria-label="Idioma / Язык / Мова">
         <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="uk">UA</button>
       </div>
@@ -107,6 +108,10 @@
               <span><strong data-t="payCourier"></strong><br><small class="muted" data-t="payCourierNote"></small></span></label>
           </fieldset>
 
+          <div id="age-wrap" class="agebox" hidden>
+            <p class="hint" data-t="ageNote"></p>
+            <label class="check"><input type="checkbox" name="age"> <span data-t="ageCheck"></span></label>
+          </div>
           <label class="check"><input type="checkbox" name="terms" required> <span data-t="terms"></span></label>
           <p class="error" id="form-error" hidden></p>
           <button class="btn btn--primary btn--wide" type="submit" id="submit-order"></button>

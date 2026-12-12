@@ -5,7 +5,7 @@ import catalog from "../data/catalog.json";
 const byId = Object.fromEntries(catalog.products.map((p) => [p.id, p]));
 
 export function buildOrder(body) {
-  const lang = ["es", "ru", "uk"].includes(body.lang) ? body.lang : "es";
+  const lang = ["es", "en", "ru", "uk"].includes(body.lang) ? body.lang : "es";
   const items = [];
   for (const it of body.items || []) {
     const p = byId[it.id];
@@ -17,6 +17,7 @@ export function buildOrder(body) {
     items.push({ p, qty: q, sum: Math.round(p.price * q) });
   }
   if (!items.length) throw new Error("empty cart");
+  if (items.some((i) => i.p.adult) && body.adultConfirmed !== true) throw new Error("age not confirmed");
 
   const subtotal = items.reduce((s, i) => s + i.sum, 0);
   const method = body.method === "pickup" ? "pickup" : "delivery";

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var S = window.STORE;
-  var LANGS = ["es", "ru", "uk"];
+  var LANGS = ["es", "en", "ru", "uk"];
   var lang = pickLang();
 
   function $(id) { return document.getElementById(id); }
@@ -27,6 +27,7 @@
       if (nav[i] === "uk") return "uk";
       if (nav[i] === "ru" || nav[i] === "be") return "ru";
       if (nav[i] === "es" || nav[i] === "ca") return "es";
+      if (nav[i] === "en") return "en";
     }
     return "es";
   }

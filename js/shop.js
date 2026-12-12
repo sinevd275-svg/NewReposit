@@ -3,9 +3,10 @@
 (function () {
   "use strict";
 
-  var LANGS = ["es", "ru", "uk"];
+  var LANGS = ["es", "en", "ru", "uk"];
   var T = {
     es: {
+      ageCheck: "Confirmo que tengo 18 años o más", ageNote: "Su cesta contiene alcohol: solo se vende y entrega a mayores de 18 años.", ageNeed: "Confirme que tiene 18 años o más.",
       navDirections: "Cómo llegar", navContacts: "Contacto y horario",
       demoBanner: "Versión de demostración: los productos y precios son de ejemplo. Los pedidos no son reales.",
       search: "Buscar productos…", allCategories: "Todas las categorías", all: "Todos los productos",
@@ -30,7 +31,34 @@
       sendError: "No se pudo enviar el pedido. Inténtelo de nuevo o llámenos.",
       aboutShop: "Sobre la tienda", deliveryTerms: "Entrega y devoluciones", privacy: "Privacidad"
     },
+    en: {
+      navDirections: "How to get here", navContacts: "Contact and opening hours",
+      demoBanner: "Demo version: products and prices are examples. Orders are not real.",
+      search: "Search products…", allCategories: "All categories", all: "All products",
+      offers: "Deals of the week", news: "New arrivals", allBrands: "All brands",
+      sortPopular: "Featured", sortPriceAsc: "Price: low to high", sortPriceDesc: "Price: high to low", sortName: "Name A–Z",
+      items: "products", nothingFound: "Nothing found. Try another search.",
+      add: "Add", perKg: "/kg", newBadge: "New", quick: "Quick view", brand: "Brand", similar: "Similar products",
+      cart: "Basket", cartEmpty: "Your basket is empty", subtotal: "Subtotal", toCheckout: "Checkout",
+      minOrder: "Minimum order for home delivery:", weightNote: "The final price of items sold by weight may vary slightly.",
+      checkout: "Checkout", backToShop: "← Back to the shop", howToGet: "Delivery",
+      delivery: "Home delivery", pickup: "Pick up in store", street: "Street, number, flat", postal: "Postcode", city: "City",
+      date: "Date", time: "Time", contacts: "Your details", name: "Name", phone: "Phone", comment: "Order notes",
+      payment: "Payment", payOnline: "Card online", payCourier: "On delivery", payCourierNote: "Cash or card to the courier / in store",
+      terms: "I accept the terms of sale and the privacy policy", pay: "Pay", order: "Confirm order",
+      deliveryFee: "Delivery", free: "Free", total: "Total", freeFrom: "Free delivery from", zone: "Zone:",
+      noZone: "Sorry, we don't deliver to this postcode yet. You can pick up your order in the store.",
+      pickupAt: "Pick up at: C. José Gutiérrez Petén, 45, Alicante",
+      fillAll: "Please fill in the required fields.", belowMin: "The minimum amount for delivery is",
+      thanks: "Thank you for your order!", doneText: "We'll call you to confirm the order and the delivery time.",
+      paidText: "Payment received. We'll call you to confirm the delivery time.",
+      demoText: "Demo version: card payment isn't connected yet, so this order has not been paid or sent.",
+      sendError: "The order couldn't be sent. Please try again or call us.",
+      aboutShop: "About the shop", deliveryTerms: "Delivery and returns", privacy: "Privacy",
+      ageCheck: "I confirm that I am 18 or older", ageNote: "Your basket contains alcohol: it is only sold and delivered to adults (18+).", ageNeed: "Please confirm that you are 18 or older."
+    },
     ru: {
+      ageCheck: "Подтверждаю, что мне 18 лет или больше", ageNote: "В корзине есть алкоголь: он продаётся и доставляется только совершеннолетним (18+).", ageNeed: "Подтвердите, что вам 18 лет или больше.",
       navDirections: "Как добраться", navContacts: "Контакты и часы работы",
       demoBanner: "Демо-версия: товары и цены для примера. Заказы не настоящие.",
       search: "Поиск товаров…", allCategories: "Все категории", all: "Все товары",
@@ -56,6 +84,7 @@
       aboutShop: "О магазине", deliveryTerms: "Доставка и возврат", privacy: "Конфиденциальность"
     },
     uk: {
+      ageCheck: "Підтверджую, що мені 18 років або більше", ageNote: "У кошику є алкоголь: він продається й доставляється лише повнолітнім (18+).", ageNeed: "Підтвердьте, що вам 18 років або більше.",
       navDirections: "Як дістатися", navContacts: "Контакти та години роботи",
       demoBanner: "Демо-версія: товари та ціни для прикладу. Замовлення не справжні.",
       search: "Пошук товарів…", allCategories: "Усі категорії", all: "Усі товари",
@@ -92,7 +121,7 @@
   function t(k) { return (T[lang] || T.es)[k]; }
   function loc(o) { return o ? (o[lang] || o.es || "") : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function money(c) { return (Math.round(c) / 100).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : "es-ES", { style: "currency", currency: "EUR" }); }
+  function money(c) { return (Math.round(c) / 100).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : lang === "en" ? "en-IE" : "es-ES", { style: "currency", currency: "EUR" }); }
   function norm(s) { return (s || "").toLowerCase().replace(/ё/g, "е").normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 
   function pickLang() {
@@ -104,6 +133,7 @@
       if (nav[i] === "uk") return "uk";
       if (nav[i] === "ru" || nav[i] === "be") return "ru";
       if (nav[i] === "es" || nav[i] === "ca") return "es";
+      if (nav[i] === "en") return "en";
     }
     return "es";
   }
@@ -125,6 +155,7 @@
       var p = byId[id]; return { p: p, q: cart[id], sum: Math.round(p.price * cart[id]) };
     });
   }
+  function hasAdult() { return cartLines().some(function (l) { return l.p.adult; }); }
   function subtotal() { return cartLines().reduce(function (s, l) { return s + l.sum; }, 0); }
 
   /* ---------- каталог ---------- */
@@ -140,7 +171,7 @@
     if (state.q) {
       var q = norm(state.q);
       list = list.filter(function (p) {
-        return norm([p.name.es, p.name.ru, p.name.uk, p.brand].join(" ")).indexOf(q) >= 0;
+        return norm([p.name.es, p.name.en, p.name.ru, p.name.uk, p.brand].join(" ")).indexOf(q) >= 0;
       });
     }
     if (state.brand) list = list.filter(function (p) { return p.brand === state.brand; });
@@ -187,6 +218,7 @@
     else media.appendChild(el("span", "pcard__emoji", p.emoji || "🛒"));
     if (p.new) media.appendChild(el("span", "badge badge--new", t("newBadge")));
     if (p.oldPrice) media.appendChild(el("span", "badge badge--sale", "−" + Math.round(100 - p.price * 100 / p.oldPrice) + "%"));
+    if (p.adult) media.appendChild(el("span", "badge badge--adult", "18+"));
     media.onclick = function () { openQuick(p); };
     card.appendChild(media);
     var body = el("div", "pcard__body");
@@ -367,6 +399,7 @@
     var isDel = f.method.value === "delivery";
     $("delivery-fields").hidden = !isDel; $("pickup-hint").hidden = isDel;
     f.street.required = f.postal.required = f.city.required = isDel;
+    var adult = hasAdult(); $("age-wrap").hidden = !adult; f.age.required = adult;
     $("submit-order").textContent = (f.pay.value === "online" ? t("pay") : t("order")) + " · " + money(subtotal() + (d.fee || 0));
   }
   function setupCheckout() {
@@ -385,6 +418,7 @@
     ev.preventDefault();
     var f = form(); showError("");
     if (!f.checkValidity()) { showError(t("fillAll")); f.reportValidity && f.reportValidity(); return; }
+    if (hasAdult() && !f.age.checked) { showError(t("ageNeed")); return; }
     var d = deliveryInfo();
     if (!d.ok) { showError(d.noZone ? t("noZone") : t("fillAll")); return; }
     if (f.method.value === "delivery" && subtotal() < C.delivery.minOrder) { showError(t("belowMin") + " " + money(C.delivery.minOrder)); return; }
@@ -395,7 +429,8 @@
       address: { street: f.street.value, postal: f.postal.value, city: f.city.value },
       date: f.date.value, slot: f.slot.value,
       customer: { name: f.name.value, phone: f.phone.value, email: f.email.value },
-      comment: f.comment.value
+      comment: f.comment.value,
+      adultConfirmed: hasAdult() ? f.age.checked : false
     };
     var btn = $("submit-order"); btn.disabled = true;
     fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })

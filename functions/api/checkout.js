@@ -22,7 +22,7 @@ export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
   const f = new URLSearchParams();
   f.set("mode", "payment");
-  f.set("locale", o.lang === "es" ? "es" : o.lang === "ru" ? "ru" : "auto");
+  f.set("locale", o.lang === "es" ? "es" : o.lang === "ru" ? "ru" : o.lang === "en" ? "en" : "auto");
   f.set("success_url", `${origin}/shop.html?paid=1`);
   f.set("cancel_url", `${origin}/shop.html#checkout`);
   f.set("phone_number_collection[enabled]", "false");
