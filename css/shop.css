@@ -181,3 +181,19 @@
 @media (min-width: 1400px) {
   .shop__layout { grid-template-columns: 260px minmax(0, 1fr); gap: 36px; }
 }
+
+/* ленты «Акции» и «Новинки»: стрелки вместо полосы прокрутки */
+.products--row { scrollbar-width: none; }
+.products--row::-webkit-scrollbar { display: none; }
+.row__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: .5em; }
+.row__head h2 { margin: 0; }
+.row__nav { display: flex; gap: 8px; flex-shrink: 0; }
+.row__arrow {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--primary); color: #fff; font: 700 1.6rem/1 system-ui, sans-serif; padding-bottom: 3px;
+  display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+.row__arrow:hover { background: var(--primary-hover); }
+.row__arrow:disabled { background: rgba(255, 255, 255, .7); color: var(--muted); cursor: default; box-shadow: none; }
+@media (max-width: 760px) { .row__nav { display: none; } }
+.row__nav[hidden] { display: none; }

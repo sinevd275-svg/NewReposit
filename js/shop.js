@@ -10,7 +10,7 @@
       navDirections: "Cómo llegar", navContacts: "Contacto y horario",
       demoBanner: "Versión de demostración: los productos y precios son de ejemplo. Los pedidos no son reales.",
       search: "Buscar productos…", allCategories: "Todas las categorías", all: "Todos los productos",
-      offers: "Ofertas de la semana", news: "Novedades", allBrands: "Todas las marcas",
+      prev: "Anterior", next: "Siguiente", offers: "Ofertas de la semana", news: "Novedades", allBrands: "Todas las marcas",
       sortPopular: "Destacados", sortPriceAsc: "Precio: de menor a mayor", sortPriceDesc: "Precio: de mayor a menor", sortName: "Nombre A–Z",
       items: "productos", nothingFound: "No hemos encontrado nada. Pruebe otra búsqueda.",
       add: "Añadir", perKg: "/kg", newBadge: "Nuevo", quick: "Vista rápida", brand: "Marca", similar: "Productos similares",
@@ -35,7 +35,7 @@
       navDirections: "How to get here", navContacts: "Contact and opening hours",
       demoBanner: "Demo version: products and prices are examples. Orders are not real.",
       search: "Search products…", allCategories: "All categories", all: "All products",
-      offers: "Deals of the week", news: "New arrivals", allBrands: "All brands",
+      prev: "Previous", next: "Next", offers: "Deals of the week", news: "New arrivals", allBrands: "All brands",
       sortPopular: "Featured", sortPriceAsc: "Price: low to high", sortPriceDesc: "Price: high to low", sortName: "Name A–Z",
       items: "products", nothingFound: "Nothing found. Try another search.",
       add: "Add", perKg: "/kg", newBadge: "New", quick: "Quick view", brand: "Brand", similar: "Similar products",
@@ -62,7 +62,7 @@
       navDirections: "Как добраться", navContacts: "Контакты и часы работы",
       demoBanner: "Демо-версия: товары и цены для примера. Заказы не настоящие.",
       search: "Поиск товаров…", allCategories: "Все категории", all: "Все товары",
-      offers: "Акции недели", news: "Новинки", allBrands: "Все бренды",
+      prev: "Назад", next: "Вперёд", offers: "Акции недели", news: "Новинки", allBrands: "Все бренды",
       sortPopular: "Рекомендуемые", sortPriceAsc: "Сначала дешевле", sortPriceDesc: "Сначала дороже", sortName: "По названию",
       items: "товаров", nothingFound: "Ничего не нашлось. Попробуйте другой запрос.",
       add: "В корзину", perKg: "/кг", newBadge: "Новинка", quick: "Быстрый просмотр", brand: "Бренд", similar: "Похожие товары",
@@ -88,7 +88,7 @@
       navDirections: "Як дістатися", navContacts: "Контакти та години роботи",
       demoBanner: "Демо-версія: товари та ціни для прикладу. Замовлення не справжні.",
       search: "Пошук товарів…", allCategories: "Усі категорії", all: "Усі товари",
-      offers: "Акції тижня", news: "Новинки", allBrands: "Усі бренди",
+      prev: "Назад", next: "Вперед", offers: "Акції тижня", news: "Новинки", allBrands: "Усі бренди",
       sortPopular: "Рекомендовані", sortPriceAsc: "Спочатку дешевші", sortPriceDesc: "Спочатку дорожчі", sortName: "За назвою",
       items: "товарів", nothingFound: "Нічого не знайдено. Спробуйте інший запит.",
       add: "У кошик", perKg: "/кг", newBadge: "Новинка", quick: "Швидкий перегляд", brand: "Бренд", similar: "Схожі товари",
@@ -259,10 +259,33 @@
 
   function row(title, list) {
     var sec = el("section", "row");
-    sec.appendChild(el("h2", null, title));
+    var head = el("div", "row__head");
+    head.appendChild(el("h2", null, title));
     var grid = el("div", "products products--row");
     list.forEach(function (p) { grid.appendChild(productCard(p)); });
-    sec.appendChild(grid); return sec;
+    var nav = el("div", "row__nav");
+    function arrow(dir) {
+      var b = el("button", "row__arrow", dir < 0 ? "‹" : "›");
+      b.type = "button"; b.setAttribute("aria-label", t(dir < 0 ? "prev" : "next"));
+      b.addEventListener("click", function () {
+        var card = grid.firstElementChild, gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+        var step = card ? card.getBoundingClientRect().width + gap : grid.clientWidth;
+        var n = Math.max(1, Math.floor((grid.clientWidth + gap) / step));
+        grid.scrollBy({ left: dir * step * n, behavior: "smooth" });
+      });
+      nav.appendChild(b); return b;
+    }
+    var prev = arrow(-1), next = arrow(1);
+    function sync() {
+      var max = grid.scrollWidth - grid.clientWidth - 2;
+      prev.disabled = grid.scrollLeft <= 2; next.disabled = grid.scrollLeft >= max;
+      nav.hidden = max <= 0;
+    }
+    grid.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    requestAnimationFrame(sync);
+    head.appendChild(nav);
+    sec.appendChild(head); sec.appendChild(grid); return sec;
   }
 
   function renderHome() {
