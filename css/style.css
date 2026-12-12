@@ -18,7 +18,7 @@
   --tint: #e2efe6;           /* выбранный пункт, сегодняшний день */
   --media: linear-gradient(135deg, #e9d2ad, #e0c79c); /* фон карточки без фото */
   --header-bg: #116840;
-  --pattern: linear-gradient(rgba(243, 232, 211, .5), rgba(243, 232, 211, .5)), url("../img/wood.jpg");           /* узор фона страницы */
+  --pattern: linear-gradient(rgba(243, 232, 211, 0), rgba(243, 232, 211, 0)), url("../img/wood.jpg");           /* узор фона страницы */
 }
 
 * { box-sizing: border-box; }
@@ -217,3 +217,10 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 /* большие экраны: шире контейнер */
 @media (min-width: 1400px) { .wrap { max-width: 1320px; padding: 0 24px; } }
 @media (min-width: 1800px) { .wrap { max-width: 1560px; } }
+
+/* тёмные доски без дымки: светлый текст с тенью там, где он лежит прямо на фоне */
+.hero { background: none; }
+.hero__title, .hero__tagline, .hero__address,
+.section:not(.section--alt) > .wrap > h2, .section:not(.section--alt) > .wrap > .note {
+  color: #fff8ec; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 12px rgba(0, 0, 0, .35);
+}

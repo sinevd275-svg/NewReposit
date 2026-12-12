@@ -197,3 +197,12 @@
 .row__arrow:disabled { background: rgba(255, 255, 255, .7); color: var(--muted); cursor: default; box-shadow: none; }
 @media (max-width: 760px) { .row__nav { display: none; } }
 .row__nav[hidden] { display: none; }
+
+/* тёмные доски: светлые заголовки на фоне, меню категорий на светлой подложке */
+section.shop__main > h1, .listhead h1, #list-count, .row__head h2,
+.shop__main .empty, .shop__main .back, .done h1, .done p {
+  color: #fff8ec; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 12px rgba(0, 0, 0, .35);
+}
+.cats { background: rgba(255, 249, 238, .93); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+.form legend { background: var(--card); border-radius: 8px; padding: 2px 8px; }
+@media (max-width: 760px) { .cats { border-radius: 0; padding: 12px 16px; } }
