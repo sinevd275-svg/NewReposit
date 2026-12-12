@@ -9,7 +9,7 @@
  */
 window.STORE = {
   // Название (из карточки Google Maps)
-  name: "TEREMOK",
+  name: "TEPEMOK",
   heroName: "TEPEMOK",            // заголовок на главной: так задумано хозяйкой (как на логотипе)
 
   // Логотип: положите файл в папку img/ (например, фото/скан вывески) и укажите путь.
@@ -105,9 +105,9 @@ window.STORE = {
       icon: "🏪",
       photo: "img/route/4.jpg",
       text: {
-        es: "Calle José Gutiérrez Petén, n.º 45: busque nuestro letrero TEREMOK.",
-        ru: "Улица José Gutiérrez Petén, дом 45 — ищите нашу вывеску TEREMOK.",
-        uk: "Вулиця José Gutiérrez Petén, будинок 45 — шукайте нашу вивіску TEREMOK.",
+        es: "Calle José Gutiérrez Petén, n.º 45: busque nuestro letrero TEPEMOK.",
+        ru: "Улица José Gutiérrez Petén, дом 45 — ищите нашу вывеску TEPEMOK.",
+        uk: "Вулиця José Gutiérrez Petén, будинок 45 — шукайте нашу вивіску TEPEMOK.",
       },
     },
   ],
