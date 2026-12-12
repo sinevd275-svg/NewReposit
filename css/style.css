@@ -4,20 +4,20 @@
   --card: #ffffff;
   --text: #2a2622;
   --muted: #6b635a;
-  --primary: #22401d;
+  --primary: #116840;
   --primary-ink: #ffffff;
-  --accent: #6c9a26;
+  --accent: #116840;
   --line: #dccaa6;
   --open: #2e7d32;
   --closed: #b3261e;
   --wa: #1fa855;
   --radius: 14px;
   --shadow: 0 2px 10px rgba(60, 40, 20, .08);
-  --plate: #6c9a26;          /* плашка под логотипом, демо-плашка */
-  --primary-hover: #172e13;
-  --tint: #eaf0d6;           /* выбранный пункт, сегодняшний день */
+  --plate: transparent;          /* плашка под логотипом, демо-плашка */
+  --primary-hover: #0b4f30;
+  --tint: #e2efe6;           /* выбранный пункт, сегодняшний день */
   --media: linear-gradient(135deg, #f3e8d3, #e9dbbf); /* фон карточки без фото */
-  --header-bg: #f3e8d3f2;
+  --header-bg: #116840;
   --pattern: linear-gradient(rgba(243, 232, 211, .74), rgba(243, 232, 211, .74)), url("../img/wood.jpg");           /* узор фона страницы */
 }
 
@@ -199,3 +199,17 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .footer p { margin: 4px 0; }
 
 [hidden] { display: none !important; }
+
+/* ---------- шапка в цвете полосы логотипа ---------- */
+.header { border-bottom-color: transparent; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+.brand__word { padding-left: 0; padding-right: 0; }
+.header .nav a { color: #fff; }
+.header .nav a:hover { color: #cfe8d8; }
+.header .lang { border-color: rgba(255, 255, 255, .45); }
+.header .lang button { color: rgba(255, 255, 255, .85); }
+.header .lang button[aria-pressed="true"] { background: #fff; color: var(--primary); }
+@media (max-width: 760px) {
+  .header .nav a { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
+  .header .nav a.nav__shop { background: #fff; border-color: #fff; color: var(--primary); }
+}
+.hero__logo { box-shadow: none; padding-left: 0; padding-right: 0; }

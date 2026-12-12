@@ -157,8 +157,15 @@
   .row2 { grid-template-columns: 1fr; gap: 0; }
 }
 
-.demo-banner { background: var(--plate); color: #fff; text-align: center; font-size: .85rem; font-weight: 600; padding: 6px 12px; }
+.demo-banner { background: var(--primary-hover); color: #fff; text-align: center; font-size: .85rem; font-weight: 600; padding: 6px 12px; }
 
 .sitelinks { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
 .sitelinks a { display: block; padding: 8px 12px; border-radius: 10px; text-decoration: none; color: var(--muted); font-weight: 500; }
 .sitelinks a:hover { background: var(--bg-alt); color: var(--text); }
+
+/* шапка магазина на тёмно-зелёном */
+.header .iconbtn { color: #fff; }
+.header .iconbtn:hover { background: rgba(255, 255, 255, .12); }
+.header .search input { border-color: transparent; }
+.header .cartbtn { background: #fff; color: var(--primary); }
+.header .cartbtn__count { background: #c8913f; }
