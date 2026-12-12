@@ -1,13 +1,13 @@
 :root {
-  --bg: #f3e8d3;
-  --bg-alt: #e9dbbf;
+  --bg: #e9d2ad;
+  --bg-alt: #e0c79c;
   --card: #ffffff;
   --text: #2a2622;
   --muted: #6b635a;
   --primary: #116840;
   --primary-ink: #ffffff;
   --accent: #116840;
-  --line: #dccaa6;
+  --line: #cdb184;
   --open: #2e7d32;
   --closed: #b3261e;
   --wa: #1fa855;
@@ -16,9 +16,9 @@
   --plate: transparent;          /* плашка под логотипом, демо-плашка */
   --primary-hover: #0b4f30;
   --tint: #e2efe6;           /* выбранный пункт, сегодняшний день */
-  --media: linear-gradient(135deg, #f3e8d3, #e9dbbf); /* фон карточки без фото */
+  --media: linear-gradient(135deg, #e9d2ad, #e0c79c); /* фон карточки без фото */
   --header-bg: #116840;
-  --pattern: linear-gradient(rgba(243, 232, 211, .74), rgba(243, 232, 211, .74)), url("../img/wood.jpg");           /* узор фона страницы */
+  --pattern: linear-gradient(rgba(243, 232, 211, .28), rgba(243, 232, 211, .28)), url("../img/wood.jpg");           /* узор фона страницы */
 }
 
 * { box-sizing: border-box; }
