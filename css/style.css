@@ -1,9 +1,9 @@
 :root {
-  --bg: #e4bd88;
+  --bg: #a97b4a;
   --bg-alt: #e0c79c;
   --card: #ffffff;
   --text: #2a2622;
-  --muted: #6b635a;
+  --muted: #4f463d;
   --primary: #116840;
   --primary-ink: #ffffff;
   --accent: #116840;
@@ -18,7 +18,7 @@
   --tint: #e2efe6;           /* выбранный пункт, сегодняшний день */
   --media: linear-gradient(135deg, #e9d2ad, #e0c79c); /* фон карточки без фото */
   --header-bg: #116840;
-  --pattern: linear-gradient(rgba(243, 232, 211, .28), rgba(243, 232, 211, .28)), url("../img/wood.jpg");           /* узор фона страницы */
+  --pattern: linear-gradient(rgba(243, 232, 211, .5), rgba(243, 232, 211, .5)), url("../img/wood.jpg");           /* узор фона страницы */
 }
 
 * { box-sizing: border-box; }
@@ -30,7 +30,7 @@ body {
   line-height: 1.55;
   color: var(--text);
   background: var(--pattern), var(--bg);
-  background-size: auto, 1024px auto;
+  background-size: auto, 670px auto;
   -webkit-text-size-adjust: 100%;
 }
 img { max-width: 100%; display: block; }
@@ -65,7 +65,7 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .lang button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 
 @media (max-width: 760px) {
-  body { background-size: auto, 640px auto; }
+  body { background-size: auto, 480px auto; }
   html { scroll-padding-top: 124px; }
   .header__inner { flex-wrap: wrap; row-gap: 0; }
   .lang { margin-left: auto; }
