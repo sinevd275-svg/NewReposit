@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
   const items = r.ok ? (await r.json()).data : [];
   const m = s.metadata || {};
   const text = [
-    "✅ Новый ОПЛАЧЕННЫЙ заказ",
+    (s.livemode === false ? "🧪 ТЕСТ (тестовая оплата Stripe) · " : "") + "✅ Новый ОПЛАЧЕННЫЙ заказ",
     "",
     ...items.map((i) => `• ${i.description}${i.quantity > 1 ? " × " + i.quantity : ""} — ${eur(i.amount_total)}`),
     "",
