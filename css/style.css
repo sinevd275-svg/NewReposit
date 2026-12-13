@@ -238,3 +238,9 @@ h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .hero__tagline { color: var(--muted); }
 @media (max-width: 640px) { .hero__inner > div { padding: 18px 16px; } }
 .hero__title { font-weight: 900; -webkit-text-stroke: .5px currentColor; paint-order: stroke fill; letter-spacing: .02em; }
+
+/* весь текст пожирнее (по просьбе хозяйки); адрес магазина оставляем как был */
+body { font-weight: 500; }
+.nav a, .hours th { font-weight: 600; }
+.lang button, .btn, .status, .info a { font-weight: 700; }
+.hero__address, #c-address { font-weight: 500; }

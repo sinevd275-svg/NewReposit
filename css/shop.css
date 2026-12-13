@@ -206,3 +206,8 @@ section.shop__main > h1, .listhead h1, #list-count, .row__head h2,
 .cats { background: rgba(255, 249, 238, .93); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
 .form legend { background: var(--card); border-radius: 8px; padding: 2px 8px; }
 @media (max-width: 760px) { .cats { border-radius: 0; padding: 12px 16px; } }
+
+/* весь текст пожирнее */
+.tree__link, .sitelinks a { font-weight: 600; }
+.cline__name, .back, .demo-banner, .error { font-weight: 700; }
+.search input, .listhead select, .fld input, .fld select, .fld textarea, .form input, .form textarea, .form select { font-weight: 500; }
