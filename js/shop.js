@@ -21,7 +21,7 @@
       date: "Fecha", time: "Hora", contacts: "Sus datos", name: "Nombre", phone: "Teléfono", comment: "Comentario para el pedido",
       payment: "Pago", payOnline: "Tarjeta online", payCourier: "Al recibir", payCourierNote: "Efectivo o tarjeta al mensajero / en tienda",
       terms: "Acepto las condiciones de venta y la política de privacidad", pay: "Pagar", order: "Confirmar pedido",
-      deliveryFee: "Entrega", free: "Gratis", total: "Total", freeFrom: "Entrega gratis desde", zone: "Zona:",
+      vatOf: "de ello, IVA", pricesVat: "Todos los precios incluyen IVA.", deliveryFee: "Entrega", free: "Gratis", total: "Total", freeFrom: "Entrega gratis desde", zone: "Zona:",
       noZone: "Lo sentimos, todavía no entregamos en este código postal. Puede recoger el pedido en la tienda.",
       pickupAt: "Recogida en: C. José Gutiérrez Petén, 45, Alicante",
       fillAll: "Rellene los campos obligatorios.", belowMin: "La suma mínima para entrega es",
@@ -46,7 +46,7 @@
       date: "Date", time: "Time", contacts: "Your details", name: "Name", phone: "Phone", comment: "Order notes",
       payment: "Payment", payOnline: "Card online", payCourier: "On delivery", payCourierNote: "Cash or card to the courier / in store",
       terms: "I accept the terms of sale and the privacy policy", pay: "Pay", order: "Confirm order",
-      deliveryFee: "Delivery", free: "Free", total: "Total", freeFrom: "Free delivery from", zone: "Zone:",
+      vatOf: "incl. VAT (IVA)", pricesVat: "All prices include VAT (IVA).", deliveryFee: "Delivery", free: "Free", total: "Total", freeFrom: "Free delivery from", zone: "Zone:",
       noZone: "Sorry, we don't deliver to this postcode yet. You can pick up your order in the store.",
       pickupAt: "Pick up at: C. José Gutiérrez Petén, 45, Alicante",
       fillAll: "Please fill in the required fields.", belowMin: "The minimum amount for delivery is",
@@ -73,7 +73,7 @@
       date: "Дата", time: "Время", contacts: "Ваши данные", name: "Имя", phone: "Телефон", comment: "Комментарий к заказу",
       payment: "Оплата", payOnline: "Картой онлайн", payCourier: "При получении", payCourierNote: "Наличными или картой курьеру / в магазине",
       terms: "Согласен с условиями продажи и политикой конфиденциальности", pay: "Оплатить", order: "Подтвердить заказ",
-      deliveryFee: "Доставка", free: "Бесплатно", total: "Итого", freeFrom: "Бесплатная доставка от", zone: "Зона:",
+      vatOf: "в т.ч. IVA", pricesVat: "Все цены указаны с IVA (НДС).", deliveryFee: "Доставка", free: "Бесплатно", total: "Итого", freeFrom: "Бесплатная доставка от", zone: "Зона:",
       noZone: "К сожалению, по этому индексу мы пока не доставляем. Можно забрать заказ в магазине.",
       pickupAt: "Самовывоз: C. José Gutiérrez Petén, 45, Аликанте",
       fillAll: "Заполните обязательные поля.", belowMin: "Минимальная сумма для доставки —",
@@ -99,7 +99,7 @@
       date: "Дата", time: "Час", contacts: "Ваші дані", name: "Ім'я", phone: "Телефон", comment: "Коментар до замовлення",
       payment: "Оплата", payOnline: "Карткою онлайн", payCourier: "При отриманні", payCourierNote: "Готівкою або карткою кур'єру / в магазині",
       terms: "Погоджуюся з умовами продажу та політикою конфіденційності", pay: "Сплатити", order: "Підтвердити замовлення",
-      deliveryFee: "Доставка", free: "Безкоштовно", total: "Разом", freeFrom: "Безкоштовна доставка від", zone: "Зона:",
+      vatOf: "у т.ч. IVA", pricesVat: "Усі ціни вказані з IVA (ПДВ).", deliveryFee: "Доставка", free: "Безкоштовно", total: "Разом", freeFrom: "Безкоштовна доставка від", zone: "Зона:",
       noZone: "На жаль, за цим індексом ми поки не доставляємо. Можна забрати замовлення в магазині.",
       pickupAt: "Самовивіз: C. José Gutiérrez Petén, 45, Аліканте",
       fillAll: "Заповніть обов'язкові поля.", belowMin: "Мінімальна сума для доставки —",
@@ -156,6 +156,18 @@
     });
   }
   function hasAdult() { return cartLines().some(function (l) { return l.p.adult; }); }
+  function ivaRate(p) {
+    if (p.iva != null) return p.iva;
+    for (var c = catById(p.cat); c; c = c.parent ? catById(c.parent) : null) if (c.iva != null) return c.iva;
+    return C.ivaDefault != null ? C.ivaDefault : 21;
+  }
+  function ivaPart(gross, r) { return gross - Math.round(gross / (1 + r / 100)); }
+  function ivaRows(fee) {
+    var m = {};
+    cartLines().forEach(function (l) { var r = ivaRate(l.p); m[r] = (m[r] || 0) + ivaPart(l.sum, r); });
+    if (fee) { var r = C.delivery.iva != null ? C.delivery.iva : 21; m[r] = (m[r] || 0) + ivaPart(fee, r); }
+    return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }).map(function (r) { return { rate: r, amount: m[r] }; });
+  }
   function subtotal() { return cartLines().reduce(function (s, l) { return s + l.sum; }, 0); }
 
   /* ---------- каталог ---------- */
@@ -378,6 +390,7 @@
     var tot = el("div", "totrow"); tot.appendChild(el("span", null, t("subtotal"))); tot.appendChild(el("strong", null, money(subtotal())));
     foot.appendChild(tot);
     foot.appendChild(el("p", "hint", t("minOrder") + " " + money(C.delivery.minOrder)));
+    foot.appendChild(el("p", "hint", t("pricesVat")));
     var go = el("a", "btn btn--primary btn--wide", t("toCheckout")); go.href = "#checkout";
     go.onclick = function () { closeCart(); };
     foot.appendChild(go);
@@ -415,6 +428,9 @@
     var r2 = el("div", "srow"); r2.appendChild(el("span", null, t("deliveryFee")));
     r2.appendChild(el("span", null, d.fee === 0 ? t("free") : d.fee == null ? "—" : money(d.fee))); s.appendChild(r2);
     var r3 = el("div", "srow srow--total"); r3.appendChild(el("span", null, t("total"))); r3.appendChild(el("strong", null, money(subtotal() + (d.fee || 0)))); s.appendChild(r3);
+    ivaRows(d.fee || 0).forEach(function (v) {
+      var r = el("div", "srow srow--vat"); r.appendChild(el("span", null, t("vatOf") + " " + v.rate + "%")); r.appendChild(el("span", null, money(v.amount))); s.appendChild(r);
+    });
 
     var hint = $("zone-hint");
     hint.textContent = d.noZone ? t("noZone") : d.zone ? t("zone") + " " + loc(d.zone.name) + ". " + t("freeFrom") + " " + money(d.zone.freeFrom) + "." : "";

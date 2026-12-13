@@ -2,7 +2,7 @@
 // Онлайн-оплата: Stripe Checkout (карты, Apple Pay, Google Pay включаются в панели Stripe).
 // Оплата при получении: заказ сразу уходит магазину в Telegram.
 // Переменные окружения: STRIPE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
-import { buildOrder, orderText, notify, itemName, json } from "../_order.js";
+import { buildOrder, orderText, notify, itemName, json, ivaRate, deliveryIva } from "../_order.js";
 
 export async function onRequestPost({ request, env }) {
   let o;
@@ -31,9 +31,13 @@ export async function onRequestPost({ request, env }) {
     name: itemName(i),
     amount: i.p.unit === "kg" ? i.sum : i.p.price,
     qty: i.p.unit === "kg" ? 1 : i.qty,
+    iva: ivaRate(i.p),
   }));
-  if (o.fee) lines.push({ name: "Доставка / Entrega", amount: o.fee, qty: 1 });
+  if (o.fee) lines.push({ name: "Доставка / Entrega", amount: o.fee, qty: 1, iva: deliveryIva() });
+  // IVA уже входит в цены: Stripe показывает его отдельной строкой («IVA … incluido»).
+  const rates = await taxRates(env, [...new Set(lines.map((l) => l.iva))]);
   lines.forEach((l, n) => {
+    if (rates[l.iva]) f.set(`line_items[${n}][tax_rates][0]`, rates[l.iva]);
     f.set(`line_items[${n}][price_data][currency]`, "eur");
     f.set(`line_items[${n}][price_data][unit_amount]`, String(l.amount));
     f.set(`line_items[${n}][price_data][product_data][name]`, l.name);
@@ -56,4 +60,22 @@ export async function onRequestPost({ request, env }) {
   const s = await r.json();
   if (!r.ok) return json({ error: s.error?.message || "stripe error" }, 502);
   return json({ url: s.url });
+}
+
+// Находит в Stripe включённые в цену ставки «IVA N%» или создаёт недостающие. Возвращает { N: "txr_…" }.
+async function taxRates(env, percents) {
+  const auth = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` };
+  const out = {};
+  try {
+    const r = await fetch("https://api.stripe.com/v1/tax_rates?active=true&inclusive=true&limit=100", { headers: auth });
+    const list = r.ok ? (await r.json()).data : [];
+    for (const t of list) if (t.display_name === "IVA" && t.country === "ES" && percents.includes(t.percentage)) out[t.percentage] ??= t.id;
+    for (const p of percents) {
+      if (out[p]) continue;
+      const b = new URLSearchParams({ display_name: "IVA", inclusive: "true", percentage: String(p), country: "ES", jurisdiction: "ES", description: `IVA ${p}%` });
+      const c = await fetch("https://api.stripe.com/v1/tax_rates", { method: "POST", headers: { ...auth, "Content-Type": "application/x-www-form-urlencoded" }, body: b });
+      if (c.ok) out[p] = (await c.json()).id;
+    }
+  } catch (e) { /* без ставок оплата всё равно пройдёт */ }
+  return out;
 }

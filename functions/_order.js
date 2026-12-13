@@ -3,6 +3,23 @@
 import catalog from "../data/catalog.json";
 
 const byId = Object.fromEntries(catalog.products.map((p) => [p.id, p]));
+const catById = Object.fromEntries(catalog.categories.map((c) => [c.id, c]));
+
+// Ставка IVA товара: у товара → у категории или её родителя → по умолчанию. Цены уже включают IVA.
+export function ivaRate(p) {
+  if (p.iva != null) return p.iva;
+  for (let c = catById[p.cat]; c; c = catById[c.parent]) if (c.iva != null) return c.iva;
+  return catalog.ivaDefault ?? 21;
+}
+export const deliveryIva = () => catalog.delivery.iva ?? 21;
+// IVA, входящий в сумму с налогом (в центах).
+export const ivaPart = (gross, rate) => gross - Math.round(gross / (1 + rate / 100));
+function ivaBreakdown(items, fee) {
+  const m = {};
+  for (const i of items) { const r = ivaRate(i.p); m[r] = (m[r] || 0) + ivaPart(i.sum, r); }
+  if (fee) { const r = deliveryIva(); m[r] = (m[r] || 0) + ivaPart(fee, r); }
+  return Object.keys(m).map(Number).sort((a, b) => a - b).map((r) => ({ rate: r, amount: m[r] }));
+}
 
 export function buildOrder(body) {
   const lang = ["es", "en", "ru", "uk"].includes(body.lang) ? body.lang : "es";
@@ -37,7 +54,7 @@ export function buildOrder(body) {
   if (!c.name || !c.phone) throw new Error("name and phone required");
   const clip = (s, n = 200) => String(s || "").slice(0, n);
   return {
-    lang, items, subtotal, fee, total: subtotal + fee, method, zone,
+    lang, items, subtotal, fee, total: subtotal + fee, method, zone, iva: ivaBreakdown(items, fee),
     pay: body.pay === "courier" ? "courier" : "online",
     customer: { name: clip(c.name, 100), phone: clip(c.phone, 40), email: clip(c.email, 120) },
     address: { street: clip(body.address?.street), postal: clip(body.address?.postal, 10), city: clip(body.address?.city, 60) },
@@ -57,6 +74,7 @@ export function orderText(o, title) {
     `Товары: ${eur(o.subtotal)}`,
     `Доставка: ${eur(o.fee)}`,
     `ИТОГО: ${eur(o.total)}`,
+    ...o.iva.map((v) => `  в т.ч. IVA ${v.rate}%: ${eur(v.amount)}`),
     "",
     o.method === "pickup" ? "Самовывоз" : `Доставка: ${o.address.street}, ${o.address.postal} ${o.address.city}`,
     `Когда: ${o.date} ${o.slot}`,

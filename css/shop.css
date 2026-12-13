@@ -211,3 +211,5 @@ section.shop__main > h1, .listhead h1, #list-count, .row__head h2,
 .tree__link, .sitelinks a { font-weight: 600; }
 .cline__name, .back, .demo-banner, .error { font-weight: 700; }
 .search input, .listhead select, .fld input, .fld select, .fld textarea, .form input, .form textarea, .form select { font-weight: 500; }
+.srow--vat { font-size: .85rem; color: var(--muted); padding: 1px 0; }
+.drawer, .quick { background: #fbf4e8; }

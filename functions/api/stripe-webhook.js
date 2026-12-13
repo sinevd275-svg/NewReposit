@@ -34,6 +34,7 @@ export async function onRequestPost({ request, env }) {
     ...items.map((i) => `• ${i.description}${i.quantity > 1 ? " × " + i.quantity : ""} — ${eur(i.amount_total)}`),
     "",
     `ИТОГО оплачено: ${eur(s.amount_total)}`,
+    s.total_details?.amount_tax ? `  в т.ч. IVA: ${eur(s.total_details.amount_tax)}` : "",
     "",
     m.method === "pickup" ? "Самовывоз" : `Доставка: ${m.street}, ${m.postal} ${m.city}`,
     `Когда: ${m.date || ""} ${m.slot || ""}`,
