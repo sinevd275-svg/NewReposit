@@ -13,7 +13,7 @@
       prev: "Anterior", next: "Siguiente", offers: "Ofertas de la semana", news: "Novedades", allBrands: "Todas las marcas",
       sortPopular: "Destacados", sortPriceAsc: "Precio: de menor a mayor", sortPriceDesc: "Precio: de mayor a menor", sortName: "Nombre A–Z",
       items: "productos", nothingFound: "No hemos encontrado nada. Pruebe otra búsqueda.",
-      add: "Añadir", perKg: "/kg", newBadge: "Nuevo", quick: "Vista rápida", brand: "Marca", similar: "Productos similares",
+      add: "Añadir", perKg: "/kg", newBadge: "Nuevo", saleUntil: "Oferta hasta el", quick: "Vista rápida", brand: "Marca", similar: "Productos similares",
       cart: "Cesta", cartEmpty: "La cesta está vacía", subtotal: "Subtotal", toCheckout: "Realizar pedido",
       minOrder: "Pedido mínimo para entrega a domicilio:", weightNote: "El precio final de los productos a peso puede variar ligeramente.",
       checkout: "Realizar pedido", backToShop: "← Volver a la tienda", howToGet: "Entrega",
@@ -38,7 +38,7 @@
       prev: "Previous", next: "Next", offers: "Deals of the week", news: "New arrivals", allBrands: "All brands",
       sortPopular: "Featured", sortPriceAsc: "Price: low to high", sortPriceDesc: "Price: high to low", sortName: "Name A–Z",
       items: "products", nothingFound: "Nothing found. Try another search.",
-      add: "Add", perKg: "/kg", newBadge: "New", quick: "Quick view", brand: "Brand", similar: "Similar products",
+      add: "Add", perKg: "/kg", newBadge: "New", saleUntil: "Offer until", quick: "Quick view", brand: "Brand", similar: "Similar products",
       cart: "Basket", cartEmpty: "Your basket is empty", subtotal: "Subtotal", toCheckout: "Checkout",
       minOrder: "Minimum order for home delivery:", weightNote: "The final price of items sold by weight may vary slightly.",
       checkout: "Checkout", backToShop: "← Back to the shop", howToGet: "Delivery",
@@ -65,7 +65,7 @@
       prev: "Назад", next: "Вперёд", offers: "Акции недели", news: "Новинки", allBrands: "Все бренды",
       sortPopular: "Рекомендуемые", sortPriceAsc: "Сначала дешевле", sortPriceDesc: "Сначала дороже", sortName: "По названию",
       items: "товаров", nothingFound: "Ничего не нашлось. Попробуйте другой запрос.",
-      add: "В корзину", perKg: "/кг", newBadge: "Новинка", quick: "Быстрый просмотр", brand: "Бренд", similar: "Похожие товары",
+      add: "В корзину", perKg: "/кг", newBadge: "Новинка", saleUntil: "Акция до", quick: "Быстрый просмотр", brand: "Бренд", similar: "Похожие товары",
       cart: "Корзина", cartEmpty: "Корзина пуста", subtotal: "Товары", toCheckout: "Оформить заказ",
       minOrder: "Минимальный заказ для доставки:", weightNote: "Цена весовых товаров может немного измениться после взвешивания.",
       checkout: "Оформление заказа", backToShop: "← Назад в магазин", howToGet: "Получение",
@@ -91,7 +91,7 @@
       prev: "Назад", next: "Вперед", offers: "Акції тижня", news: "Новинки", allBrands: "Усі бренди",
       sortPopular: "Рекомендовані", sortPriceAsc: "Спочатку дешевші", sortPriceDesc: "Спочатку дорожчі", sortName: "За назвою",
       items: "товарів", nothingFound: "Нічого не знайдено. Спробуйте інший запит.",
-      add: "У кошик", perKg: "/кг", newBadge: "Новинка", quick: "Швидкий перегляд", brand: "Бренд", similar: "Схожі товари",
+      add: "У кошик", perKg: "/кг", newBadge: "Новинка", saleUntil: "Акція до", quick: "Швидкий перегляд", brand: "Бренд", similar: "Схожі товари",
       cart: "Кошик", cartEmpty: "Кошик порожній", subtotal: "Товари", toCheckout: "Оформити замовлення",
       minOrder: "Мінімальне замовлення для доставки:", weightNote: "Ціна вагових товарів може трохи змінитися після зважування.",
       checkout: "Оформлення замовлення", backToShop: "← Назад до магазину", howToGet: "Отримання",
@@ -122,6 +122,9 @@
   function loc(o) { return o ? (o[lang] || o.es || "") : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function money(c) { return (Math.round(c) / 100).toLocaleString(lang === "uk" ? "uk-UA" : lang === "ru" ? "ru-RU" : lang === "en" ? "en-IE" : "es-ES", { style: "currency", currency: "EUR" }); }
+  function shortDate(iso) { var d = iso.split("-"); return d[2] + "." + d[1]; }
+  // Сегодняшняя дата в Испании (ГГГГ-ММ-ДД), по ней заканчиваются акции.
+  function today() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date()); }
   function norm(s) { return (s || "").toLowerCase().replace(/ё/g, "е").normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 
   function pickLang() {
@@ -197,6 +200,7 @@
     var box = el("div", "price");
     box.appendChild(el("span", "price__now" + (p.oldPrice ? " price__now--sale" : ""), money(p.price) + (p.unit === "kg" ? t("perKg") : "")));
     if (p.oldPrice) box.appendChild(el("s", "price__old", money(p.oldPrice)));
+    if (p.oldPrice && p.saleUntil) box.appendChild(el("span", "price__until", t("saleUntil") + " " + shortDate(p.saleUntil)));
     return box;
   }
 
@@ -512,6 +516,12 @@
   function applyLang() {
     document.documentElement.lang = lang;
     var db = $("demo-banner"); if (db) { db.hidden = !C.demo; db.textContent = t("demoBanner"); }
+    var pb = $("promo-banner");
+    if (pb) {
+      var pr = C.promo, txt = pr && pr.text && (pr.text[lang] || pr.text.es || pr.text.ru || pr.text.en || pr.text.uk);
+      pb.hidden = !txt || (pr.until && today() > pr.until);
+      pb.textContent = txt ? "🏷️ " + txt : "";
+    }
     document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     renderTools(); renderCartBadge(); renderCart(); route();
@@ -541,7 +551,13 @@
   }
 
   fetch("data/catalog.json").then(function (r) { return r.json(); }).then(function (data) {
-    C = data; C.products.forEach(function (p) { byId[p.id] = p; });
+    C = data;
+    var d = today();
+    C.products.forEach(function (p) {
+      // Акция закончилась — снова обычная цена (так же считает сервер при заказе).
+      if (p.oldPrice && p.saleUntil && d > p.saleUntil) { p.price = p.oldPrice; delete p.oldPrice; delete p.saleUntil; }
+      byId[p.id] = p;
+    });
     Object.keys(cart).forEach(function (id) { if (!byId[id]) delete cart[id]; });
     bind(); setupCheckout(); applyLang();
   });

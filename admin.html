@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TEPEMOK · Админка</title>
+  <meta name="theme-color" content="#116840">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <strong class="top__title">TEPEMOK · Админка</strong>
+      <nav class="tabs" id="tabs" hidden>
+        <button type="button" data-tab="products" aria-pressed="true">Товары</button>
+        <button type="button" data-tab="promo">Акции</button>
+        <button type="button" data-tab="delivery">Доставка и лимиты</button>
+      </nav>
+      <a class="top__site" href="shop.html" target="_blank" rel="noopener">Открыть магазин ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form class="login card" id="login">
+      <h1>Вход</h1>
+      <label class="fld">Пароль
+        <input type="password" name="pass" autocomplete="current-password" required>
+      </label>
+      <button class="btn" type="submit">Войти</button>
+      <p class="err" id="login-err" hidden></p>
+    </form>
+
+    <section id="tab-products" hidden>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Поиск по названию или бренду" autocomplete="off">
+        <select id="cat"></select>
+        <label class="chk"><input type="checkbox" id="only-sale"> Только акции</label>
+        <label class="chk"><input type="checkbox" id="no-photo"> Без фото</label>
+      </div>
+      <p class="hint">Цены — итоговые, с IVA. Фото лучше квадратное: оно само обрежется по центру до квадрата.</p>
+      <div id="products"></div>
+    </section>
+
+    <section id="tab-promo" hidden>
+      <div class="card">
+        <h2>Объявление об акции</h2>
+        <p class="hint">Полоса над магазином, например «Скидка 10% на всю молочку до воскресенья!». Заполните хотя бы один язык: если перевода нет, покупатель увидит испанский или русский текст. Чтобы убрать объявление, сотрите текст.</p>
+        <div class="promo-fields" id="promo-fields"></div>
+        <label class="fld fld--short">Показывать до (включительно)
+          <input type="date" id="promo-until">
+        </label>
+        <p class="hint">Пусто — показывается, пока не уберёте.</p>
+      </div>
+      <div class="card">
+        <h2>Скидка на целый раздел</h2>
+        <p class="hint">Ставит скидку сразу всем товарам раздела. Потом цену каждого можно поправить на вкладке «Товары».</p>
+        <div class="bulk">
+          <select id="bulk-cat"></select>
+          <label class="fld fld--tiny">Скидка, %<input type="number" id="bulk-pct" min="1" max="90" value="10"></label>
+          <label class="fld fld--short">До<input type="date" id="bulk-until"></label>
+          <button class="btn btn--ghost" type="button" id="bulk-apply">Поставить скидку</button>
+          <button class="btn btn--ghost" type="button" id="bulk-clear">Снять акции в разделе</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Товары по акции сейчас</h2>
+        <div id="sale-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-delivery" hidden>
+      <div class="card">
+        <h2>Минимальный заказ</h2>
+        <label class="fld fld--short">Минимальная сумма заказа с доставкой, €
+          <input type="text" inputmode="decimal" id="min-order">
+        </label>
+        <p class="hint">Для самовывоза минимума нет.</p>
+      </div>
+      <div class="card">
+        <h2>Зоны доставки</h2>
+        <div id="zones"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bar" id="bar" hidden>
+    <div class="wrap bar__inner">
+      <span id="bar-text"></span>
+      <button class="btn btn--ghost" type="button" id="discard">Отменить</button>
+      <button class="btn" type="button" id="publish">Опубликовать</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

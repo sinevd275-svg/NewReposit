@@ -11,6 +11,14 @@ export function ivaRate(p) {
   for (let c = catById[p.cat]; c; c = catById[c.parent]) if (c.iva != null) return c.iva;
   return catalog.ivaDefault ?? 21;
 }
+// Акция с датой окончания (saleUntil, включительно, по времени Испании): после неё — обычная цена.
+const madridToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+function current(p) {
+  if (!p || !p.oldPrice || !p.saleUntil || madridToday() <= p.saleUntil) return p;
+  const { oldPrice, saleUntil, ...rest } = p;
+  return { ...rest, price: oldPrice };
+}
+
 export const deliveryIva = () => catalog.delivery.iva ?? 21;
 // IVA, входящий в сумму с налогом (в центах).
 export const ivaPart = (gross, rate) => gross - Math.round(gross / (1 + rate / 100));
@@ -25,7 +33,7 @@ export function buildOrder(body) {
   const lang = ["es", "en", "ru", "uk"].includes(body.lang) ? body.lang : "es";
   const items = [];
   for (const it of body.items || []) {
-    const p = byId[it.id];
+    const p = current(byId[it.id]);
     const qty = Number(it.qty);
     if (!p || !(qty > 0) || qty > 100) continue;
     const step = p.unit === "kg" ? 0.25 : 1;
