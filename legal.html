@@ -4,24 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TEPEMOK · Información legal</title>
+  <meta name="theme-color" content="#116840">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/fonts.css">
 </head>
 <body>
-  <main class="section">
+  <!-- Тексты: js/legal.js. Данные владельца: js/config.js → legal. ЧЕРНОВИК, проверить у юриста / gestor. -->
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__word" src="img/logo-word.png" alt="Теремок · TEPEMOK" width="500" height="120">
+      </a>
+      <div class="lang" role="group" aria-label="Idioma / Язык / Мова">
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="uk">UA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section legal">
     <div class="wrap">
-      <p><a href="shop.html">← TEPEMOK</a></p>
-      <!-- TODO: заменить заготовки реальными текстами (лучше согласовать с gestoría / юристом). -->
-      <h2 id="legal">Aviso legal</h2>
-      <p>[Titular: nombre o razón social, NIF/CIF, domicilio, e-mail de contacto, datos de inscripción si procede.]</p>
-      <h2 id="delivery">Entrega, devoluciones y condiciones de venta</h2>
-      <p>[Zonas y plazos de entrega, coste, pedido mínimo, productos a peso, productos refrigerados y congelados, derecho de desistimiento y sus excepciones para productos perecederos, reembolsos.]</p>
-      <h2 id="privacy">Política de privacidad</h2>
-      <p>[Responsable del tratamiento, finalidad (gestión de pedidos y entregas), base legal, plazo de conservación, destinatarios (pasarela de pago, mensajería), derechos RGPD y cómo ejercerlos.]</p>
-      <h2 id="cookies">Cookies</h2>
-      <p>El sitio solo usa almacenamiento local técnico para recordar el idioma y la cesta. No usa cookies de publicidad ni de analítica.</p>
+      <p class="lback"><a id="l-back" href="shop.html">← Volver a la tienda</a></p>
+      <h1 id="l-title">Información legal</h1>
+      <nav class="ltoc" id="l-toc"></nav>
+      <p class="ldraft" id="l-draft" hidden></p>
+      <div id="l-body"></div>
     </div>
   </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>TEPEMOK</strong> · C. José Gutiérrez Petén, 45, 03004 Alicante</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/legal.js"></script>
 </body>
 </html>

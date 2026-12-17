@@ -67,7 +67,8 @@
         <p class="landmark"><span aria-hidden="true">📍</span> <strong id="dir-address"></strong><br><span id="landmark"></span></p>
 
         <div class="map">
-          <iframe id="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe id="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+          <button type="button" class="map__load" id="map-load"><span aria-hidden="true">🗺️</span> <span data-i18n="showMap">Mostrar mapa</span><small data-i18n="mapNote">Google Maps puede usar cookies</small></button>
         </div>
         <div class="navlinks">
           <a class="btn btn--primary" id="nav-google" target="_blank" rel="noopener"><span aria-hidden="true">🧭</span> <span data-i18n="openGoogle">Google Maps</span></a>
@@ -112,6 +113,12 @@
   <footer class="footer">
     <div class="wrap">
       <p><strong data-store="name"></strong> · <span data-i18n="footer"></span></p>
+      <p class="footer__links">
+        <a href="legal.html#terms" data-i18n="legalTerms">Condiciones de venta</a>
+        <a href="legal.html#privacy" data-i18n="legalPrivacy">Privacidad</a>
+        <a href="legal.html#cookies">Cookies</a>
+        <a href="legal.html#legal">Aviso legal</a>
+      </p>
       <p>© <span id="year"></span></p>
     </div>
   </footer>

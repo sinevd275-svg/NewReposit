@@ -213,3 +213,4 @@ section.shop__main > h1, .listhead h1, #list-count, .row__head h2,
 .search input, .listhead select, .fld input, .fld select, .fld textarea, .form input, .form textarea, .form select { font-weight: 500; }
 .srow--vat { font-size: .85rem; color: var(--muted); padding: 1px 0; }
 .drawer, .quick { background: #fbf4e8; }
+.terms-links { margin: -8px 0 14px 30px; font-size: .9rem; }

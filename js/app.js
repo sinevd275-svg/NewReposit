@@ -45,7 +45,12 @@
     ["hero-address", "dir-address", "c-address"].forEach(function (id) { $(id).textContent = fullAddress; });
     $("year").textContent = new Date().getFullYear();
 
-    $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+    // Карта Google грузится только по нажатию (без этого Google ставит cookies без согласия)
+    $("map-load").onclick = function () {
+      $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+      $("map").hidden = false;
+      $("map-load").hidden = true;
+    };
     $("nav-google").href = S.googleMapsUrl ||
       "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest);
     $("nav-apple").href = "https://maps.apple.com/?daddr=" + encodeURIComponent(dest) + "&q=" + encodeURIComponent(S.name);
