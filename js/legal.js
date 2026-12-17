@@ -1,7 +1,8 @@
 /*
  * Юридические страницы (legal.html): Aviso legal, Condiciones de venta, Privacidad, Cookies.
  * ЧЕРНОВИК: перед запуском тексты должен проверить юрист или gestor хозяйки.
- * Данные владельца заполняются в js/config.js → legal (одно место для всех 4 языков).
+ * Данные владельца хозяйка заполняет в админке (admin.html → «Юр. данные»), они хранятся в data/catalog.json → legal.
+ * Поля из js/config.js → legal используются, только если в каталоге поле пустое.
  * Зоны и стоимость доставки берутся из data/catalog.json.
  */
 (function () {
@@ -291,6 +292,10 @@
     b.onclick = function () { lang = b.getAttribute("data-lang"); try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
   });
   window.addEventListener("hashchange", jump);
-  render();
-  fetch("data/catalog.json").then(function (r) { return r.json(); }).then(function (c) { catalog = c; render(); }).catch(function () {});
+  // Ждём каталог (там данные владельца из админки), чтобы не мигали пометки [ЗАПОЛНИТЬ].
+  fetch("data/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
+    catalog = c;
+    var cl = c.legal || {};
+    Object.keys(cl).forEach(function (k) { if (cl[k]) L[k] = cl[k]; });
+  }).catch(function () {}).then(render);
 })();

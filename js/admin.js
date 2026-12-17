@@ -12,7 +12,17 @@
   var photos = {};     // новые фото: путь → data URL
   var D = null;        // правки доставки
   var P = null;        // правки объявления
+  var G = null;        // юр. данные владельца
+  var LEGAL = [
+    ["holder", "Владелец *", "Имя и фамилии (если autónoma) или razón social компании"],
+    ["nif", "NIF / CIF *", "Например 12345678Z или B12345678"],
+    ["domicile", "Domicilio fiscal *", "Юридический адрес, может отличаться от адреса магазина"],
+    ["email", "E-mail для клиентов *", "Для заказов и запросов по персональным данным"],
+    ["phone", "Телефон", "Если пусто — телефон магазина"],
+    ["registry", "Registro Mercantil", "Только для компании (tomo, folio, hoja). Если autónoma — поставьте «-»"],
+  ];
   var catById = {};
+  var added = [];      // новые товары (заготовки), ещё не опубликованные
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -55,17 +65,42 @@
   // ---------- состояние ----------
 
   function load(catalog) {
-    C = catalog; E = {}; photos = {}; catById = {};
+    C = catalog; E = {}; photos = {}; catById = {}; added = [];
     C.categories.forEach(function (c) { catById[c.id] = c; });
     C.products.forEach(function (p) {
       E[p.id] = {
         regular: p.oldPrice || p.price, saleOn: !!p.oldPrice, sale: p.oldPrice ? p.price : null,
         until: p.oldPrice && p.saleUntil || "", isNew: !!p.new, photo: p.photo || "",
+        info: infoOf(p), removed: false, open: false,
       };
     });
-    D = { minOrder: C.delivery.minOrder, zones: {} };
-    C.delivery.zones.forEach(function (z) { D.zones[z.id] = { fee: z.fee, freeFrom: z.freeFrom }; });
+    D = { minOrder: C.delivery.minOrder, zones: C.delivery.zones.map(zoneOf) };
+    G = {}; LEGAL.forEach(function (f) { G[f[0]] = (C.legal && C.legal[f[0]]) || ""; });
     P = { text: clone((C.promo && C.promo.text) || {}), until: (C.promo && C.promo.until) || "" };
+  }
+
+  function infoOf(p) {
+    return { name: { ru: p.name.ru || "", es: p.name.es || "", en: p.name.en || "", uk: p.name.uk || "" },
+      brand: p.brand || "", pack: p.pack || "", cat: p.cat, unit: p.unit === "kg" ? "kg" : "pcs", emoji: p.emoji || "" };
+  }
+  function zoneOf(z) {
+    return { id: z.id, name: { ru: z.name.ru || "", es: z.name.es || "", en: z.name.en || "", uk: z.name.uk || "" },
+      codes: z.postalPrefixes.join(", "), fee: z.fee, freeFrom: z.freeFrom };
+  }
+  function codesOf(z) { return z.codes.split(/[\s,;]+/).filter(Boolean); }
+  function allProducts() { return added.concat(C.products); }
+  function isAdded(p) { return added.indexOf(p) >= 0; }
+  function infoChanged(p) { return isAdded(p) || JSON.stringify(E[p.id].info) !== JSON.stringify(infoOf(p)); }
+
+  function newProduct() {
+    var id = "n" + Date.now().toString(36);
+    var p = { id: id };
+    added.unshift(p);
+    E[id] = { regular: null, saleOn: false, sale: null, until: "", isNew: true, photo: "", removed: false, open: true,
+      info: { name: { ru: "", es: "", en: "", uk: "" }, brand: "", pack: "", cat: "", unit: "pcs", emoji: "" } };
+    $("q").value = ""; $("cat").value = ""; $("only-sale").checked = false; $("no-photo").checked = false;
+    renderProducts(); refreshBar(); window.scrollTo(0, 0);
+    var first = document.querySelector('[data-id="' + id + '"] .info input'); if (first) first.focus();
   }
 
   // Что получится у товара после правки (те же поля, что в каталоге).
@@ -80,51 +115,64 @@
     };
   }
   function productChanged(p) {
+    if (isAdded(p) || E[p.id].removed || infoChanged(p)) return true;
     var r = result(p.id);
     return r.price !== p.price || r.oldPrice !== (p.oldPrice || null) || r.saleUntil !== ((p.oldPrice && p.saleUntil) || null) ||
       r.new !== !!p.new || r.photo !== (p.photo || null);
   }
-  function deliveryChanged() {
-    return D.minOrder !== C.delivery.minOrder || C.delivery.zones.some(function (z) {
-      return D.zones[z.id].fee !== z.fee || D.zones[z.id].freeFrom !== z.freeFrom;
-    });
-  }
+  function deliveryChanged() { return D.minOrder !== C.delivery.minOrder || zonesChanged(); }
+  function zoneKey(z) { return [z.id, z.name, codesOf(z), z.fee, z.freeFrom]; }
+  function zonesChanged() { return JSON.stringify(D.zones.map(zoneKey)) !== JSON.stringify(C.delivery.zones.map(zoneOf).map(zoneKey)); }
+  function codesBad(z) { var c = codesOf(z); return !c.length || c.some(function (x) { return !/^\d{2,5}$/.test(x); }); }
+  function zoneBad(z) { return !z.name.ru.trim() || !z.name.es.trim() || z.fee == null || z.freeFrom == null || codesBad(z); }
+  function infoBad(e) { return !e.info.name.ru.trim() || !e.info.name.es.trim() || !e.info.cat; }
   function promoChanged() {
     var old = (C.promo && C.promo.text) || {};
     return LANGS.some(function (l) { return (P.text[l[0]] || "").trim() !== (old[l[0]] || ""); }) ||
       P.until !== ((C.promo && C.promo.until) || "");
   }
+  function legalChanged() { return LEGAL.some(function (f) { return G[f[0]].trim() !== ((C.legal && C.legal[f[0]]) || ""); }); }
+  function emailBad() { return !!G.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(G.email.trim()); }
   function errors() {
     var n = 0;
-    C.products.forEach(function (p) {
+    allProducts().forEach(function (p) {
       var e = E[p.id];
-      if (e.regular == null || e.regular < 1) n++;
+      if (e.removed) return;
+      if (infoBad(e)) n++;
+      else if (e.regular == null || e.regular < 1) n++;
       else if (e.saleOn && (e.sale == null || e.sale >= e.regular)) n++;
     });
     if (D.minOrder == null) n++;
-    Object.keys(D.zones).forEach(function (k) { if (D.zones[k].fee == null || D.zones[k].freeFrom == null) n++; });
+    if (emailBad()) n++;
+    D.zones.forEach(function (z) { if (zoneBad(z)) n++; });
     return n;
   }
 
   function refreshBar() {
-    var prods = C.products.filter(productChanged).length;
     var parts = [];
-    if (prods) parts.push("товаров изменено: " + prods);
+    var nAdd = added.filter(function (p) { return !E[p.id].removed; }).length;
+    var nDel = C.products.filter(function (p) { return E[p.id].removed; }).length;
+    var nCh = C.products.filter(function (p) { return !E[p.id].removed && productChanged(p); }).length;
+    if (nAdd) parts.push("новых товаров: " + nAdd);
+    if (nDel) parts.push("удалить: " + nDel);
+    if (nCh) parts.push("товаров изменено: " + nCh);
     if (deliveryChanged()) parts.push("доставка");
     if (promoChanged()) parts.push("объявление");
+    if (legalChanged()) parts.push("юр. данные");
     var bad = errors();
     $("bar").hidden = !parts.length;
-    $("bar-text").textContent = bad ? "Исправьте поля, выделенные красным (" + bad + ")" : "Не опубликовано: " + parts.join(", ");
+    $("bar-text").textContent = bad ? "Заполните или исправьте поля, выделенные красным (" + bad + ")" : "Не опубликовано: " + parts.join(", ");
     $("publish").disabled = !!bad;
   }
 
   // ---------- товары ----------
 
+  function topCat(id) { var c = catById[id]; while (c && c.parent && catById[c.parent]) c = catById[c.parent]; return c; }
   function catPath(id) {
     var c = catById[id]; if (!c) return "";
     return (c.parent && catById[c.parent] ? catById[c.parent].name.ru + " › " : "") + c.name.ru;
   }
-  function inTop(p, top) { var c = catById[p.cat]; return !top || p.cat === top || (c && c.parent === top); }
+  function inTop(p, top) { var cat = E[p.id] ? E[p.id].info.cat : p.cat, c = catById[cat]; return !top || cat === top || (c && c.parent === top); }
 
   function fillCatSelect(sel, allLabel) {
     sel.innerHTML = "";
@@ -146,7 +194,7 @@
     var e = E[p.id];
     var img = el("div", "photo__img");
     if (e.photo) { var im = el("img"); im.src = photos[e.photo] || e.photo; im.alt = ""; img.appendChild(im); }
-    else img.textContent = p.emoji || "🛒";
+    else img.textContent = e.info.emoji || (topCat(e.info.cat) && topCat(e.info.cat).icon) || "🛒";
     box.appendChild(img);
     var btns = el("div", "photo__btns");
     var up = el("label", null, e.photo ? "Заменить" : "📷 Фото");
@@ -207,18 +255,88 @@
     upd(); box.appendChild(pct);
   }
 
+  function infoForm(box, p, row) {
+    var e = E[p.id], i = e.info;
+    box.innerHTML = "";
+    function head() {
+      row.querySelector(".prod__name").textContent = i.name.ru || i.name.es || "Новый товар";
+      row.querySelector(".prod__meta").textContent = [i.brand, i.pack, catPath(i.cat)].filter(Boolean).join(" · ");
+    }
+    function text(label, get, set, req, cls) {
+      var f = el("label", "fld" + (cls ? " " + cls : ""), label);
+      var x = el("input"); x.type = "text"; x.value = get();
+      var chk = function () { if (req) x.classList.toggle("bad", !x.value.trim()); };
+      x.oninput = function () { set(x.value); chk(); head(); mark(p); refreshBar(); };
+      chk(); f.appendChild(x); box.appendChild(f); return x;
+    }
+    [["ru", "Название по-русски *"], ["es", "Название по-испански *"], ["en", "По-английски (пусто — как по-испански)"], ["uk", "По-украински (пусто — как по-русски)"]].forEach(function (l) {
+      text(l[1], function () { return i.name[l[0]]; }, function (v) { i.name[l[0]] = v; }, l[0] === "ru" || l[0] === "es", "fld--half");
+    });
+    text("Бренд", function () { return i.brand; }, function (v) { i.brand = v; });
+    text("Фасовка (500 g, 1 l…)", function () { return i.pack; }, function (v) { i.pack = v; });
+    var cf = el("label", "fld", "Раздел *"), cs = el("select");
+    var o0 = el("option", null, "— выберите —"); o0.value = ""; cs.appendChild(o0);
+    C.categories.filter(function (c) { return !c.parent; }).forEach(function (t) {
+      var subs = C.categories.filter(function (c) { return c.parent === t.id; });
+      var g = el("optgroup"); g.label = (t.icon ? t.icon + " " : "") + t.name.ru;
+      var ot = el("option", null, t.name.ru + (subs.length ? " (без подраздела)" : "")); ot.value = t.id; g.appendChild(ot);
+      subs.forEach(function (c) { var x = el("option", null, c.name.ru); x.value = c.id; g.appendChild(x); });
+      cs.appendChild(g);
+    });
+    cs.value = i.cat; cs.classList.toggle("bad", !i.cat);
+    cs.onchange = function () { i.cat = cs.value; mark(p); refreshBar(); renderPhoto(row.querySelector(".photo"), p); infoForm(box, p, row); };
+    cf.appendChild(cs); box.appendChild(cf);
+    var uf = el("label", "fld", "Как продаётся"), us = el("select");
+    [["pcs", "поштучно"], ["kg", "на вес (цена за кг)"]].forEach(function (u) { var x = el("option", null, u[1]); x.value = u[0]; us.appendChild(x); });
+    us.value = i.unit;
+    us.onchange = function () { i.unit = us.value; row.querySelector(".prod__fields .fld").firstChild.textContent = i.unit === "kg" ? "Цена за кг, €" : "Цена, €"; mark(p); refreshBar(); };
+    uf.appendChild(us); box.appendChild(uf);
+    text("Значок, пока нет фото", function () { return i.emoji; }, function (v) { i.emoji = v; renderPhoto(row.querySelector(".photo"), p); }, false, "fld--tiny");
+    if (topCat(i.cat) && topCat(i.cat).id === "alcohol") box.appendChild(el("p", "hint info__note", "Алкоголь: на сайте будет отметка 18+, при заказе покупатель подтвердит возраст."));
+    head();
+  }
+
   function productRow(p) {
     var e = E[p.id];
     var row = el("div", "prod"); row.dataset.id = p.id;
+    if (e.removed) {
+      row.classList.add("removed", "changed");
+      var rb = el("div", "prod__top");
+      rb.appendChild(el("div", "prod__name", "🗑️ " + (e.info.name.ru || "Товар") + " — будет удалён после публикации"));
+      var back = el("button", "btn btn--ghost btn--small", "Вернуть"); back.type = "button";
+      back.onclick = function () { e.removed = false; row.replaceWith(productRow(p)); refreshBar(); };
+      rb.appendChild(back); row.appendChild(rb);
+      return row;
+    }
     var ph = el("div", "photo"); renderPhoto(ph, p); row.appendChild(ph);
     var body = el("div");
-    body.appendChild(el("div", "prod__name", p.name.ru || p.name.es));
-    body.appendChild(el("div", "prod__meta", [p.brand, p.pack, catPath(p.cat)].filter(Boolean).join(" · ")));
+    var top = el("div", "prod__top");
+    var tt = el("div");
+    tt.appendChild(el("div", "prod__name"));
+    tt.appendChild(el("div", "prod__meta"));
+    top.appendChild(tt);
+    var acts = el("div", "prod__acts");
+    var edit = el("button", "btn btn--ghost btn--small", e.open ? "Свернуть" : "✏️ Название и раздел"); edit.type = "button";
+    var del = el("button", "btn btn--ghost btn--small btn--danger", "Удалить"); del.type = "button";
+    acts.appendChild(edit); acts.appendChild(del); top.appendChild(acts);
+    body.appendChild(top);
+    var info = el("div", "info"); info.hidden = !e.open;
+    body.appendChild(info);
+    edit.onclick = function () {
+      e.open = !e.open; info.hidden = !e.open; edit.textContent = e.open ? "Свернуть" : "✏️ Название и раздел";
+    };
+    del.onclick = function () {
+      if (isAdded(p)) { added.splice(added.indexOf(p), 1); delete E[p.id]; row.remove(); refreshBar(); return; }
+      if (!confirm("Удалить «" + (e.info.name.ru || "товар") + "» из магазина? Он исчезнет с сайта после публикации.")) return;
+      e.removed = true; row.replaceWith(productRow(p)); refreshBar();
+    };
     var fields = el("div", "prod__fields");
     var sale = el("div", "sale");
-    fields.appendChild(priceInput(p.unit === "kg" ? "Цена за кг, €" : "Цена, €", e.regular, function (v) {
+    var pf = priceInput(e.info.unit === "kg" ? "Цена за кг, €" : "Цена, €", e.regular, function (v) {
       e.regular = v; renderSale(sale, p); mark(p); refreshBar();
-    }));
+    });
+    if (e.regular == null) pf.querySelector("input").classList.add("bad");
+    fields.appendChild(pf);
     var sc = el("label", "chk"); var sb = el("input"); sb.type = "checkbox"; sb.checked = e.saleOn;
     sb.onchange = function () {
       e.saleOn = sb.checked;
@@ -232,6 +350,7 @@
     body.appendChild(fields);
     renderSale(sale, p); body.appendChild(sale);
     row.appendChild(body);
+    infoForm(info, p, row);
     if (productChanged(p)) row.classList.add("changed");
     return row;
   }
@@ -240,12 +359,14 @@
     var q = $("q").value.trim().toLowerCase().replace(/ё/g, "е"), top = $("cat").value;
     var onlySale = $("only-sale").checked, noPhoto = $("no-photo").checked;
     var box = $("products"); box.innerHTML = "";
-    var list = C.products.filter(function (p) {
+    var list = allProducts().filter(function (p) {
+      if (isAdded(p)) return true;
       if (!inTop(p, top)) return false;
       if (onlySale && !E[p.id].saleOn) return false;
       if (noPhoto && E[p.id].photo) return false;
       if (!q) return true;
-      var hay = [p.brand, p.name.ru, p.name.es, p.name.uk, p.name.en].join(" ").toLowerCase().replace(/ё/g, "е");
+      var i = E[p.id].info;
+      var hay = [i.brand, i.name.ru, i.name.es, i.name.uk, i.name.en].join(" ").toLowerCase().replace(/ё/g, "е");
       return hay.indexOf(q) >= 0;
     });
     if (!list.length) box.appendChild(el("p", "empty", "Ничего не найдено."));
@@ -269,11 +390,11 @@
 
   function renderSaleList() {
     var box = $("sale-list"); box.innerHTML = "";
-    var list = C.products.filter(function (p) { return E[p.id].saleOn; });
+    var list = allProducts().filter(function (p) { return E[p.id].saleOn && !E[p.id].removed; });
     if (!list.length) { box.appendChild(el("p", "empty", "Сейчас акций нет.")); return; }
     list.forEach(function (p) {
       var e = E[p.id], line = el("div", "sline");
-      line.appendChild(el("span", null, p.name.ru));
+      line.appendChild(el("span", null, e.info.name.ru || "Новый товар"));
       line.appendChild(el("span", null, euro(e.sale) + " € вместо " + euro(e.regular) + " €" + (e.until ? ", до " + shortDate(e.until) : ", без срока")));
       var b = el("button", "btn btn--ghost btn--small", "Снять"); b.type = "button";
       b.onclick = function () { e.saleOn = false; renderSaleList(); refreshBar(); };
@@ -286,8 +407,8 @@
     if (!top) { toast("Выберите раздел.", true); return; }
     var pct = Number($("bulk-pct").value), until = $("bulk-until").value, n = 0;
     if (apply && !(pct >= 1 && pct <= 90)) { toast("Скидка — от 1 до 90%.", true); return; }
-    C.products.forEach(function (p) {
-      if (!inTop(p, top)) return;
+    allProducts().forEach(function (p) {
+      if (!inTop(p, top) || E[p.id].removed) return;
       var e = E[p.id];
       if (apply) { if (!e.regular) return; e.saleOn = true; e.sale = Math.round(e.regular * (100 - pct) / 100); e.until = until; }
       else e.saleOn = false;
@@ -303,32 +424,77 @@
     var m = $("min-order"); m.value = euro(D.minOrder);
     m.oninput = function () { D.minOrder = cents(m.value); m.classList.toggle("bad", D.minOrder == null); refreshBar(); };
     var box = $("zones"); box.innerHTML = "";
-    C.delivery.zones.forEach(function (z) {
-      var d = D.zones[z.id], row = el("div", "zone");
-      row.appendChild(el("div", "zone__name", z.name.ru));
-      row.appendChild(el("div", "zone__codes", "Индексы, начинающиеся на: " + z.postalPrefixes.join(", ")));
-      [["fee", "Стоимость доставки, €"], ["freeFrom", "Бесплатно от суммы, €"]].forEach(function (k) {
-        var f = el("label", "fld fld--short", k[1]);
-        var i = el("input"); i.type = "text"; i.inputMode = "decimal"; i.value = euro(d[k[0]]);
-        i.oninput = function () { d[k[0]] = cents(i.value); i.classList.toggle("bad", d[k[0]] == null); refreshBar(); };
-        f.appendChild(i); row.appendChild(f);
+    D.zones.forEach(function (z, n) {
+      var row = el("div", "zone");
+      var head = el("div", "zone__head");
+      head.appendChild(el("strong", null, "Зона " + (n + 1)));
+      if (D.zones.length > 1) {
+        var rm = el("button", "btn btn--ghost btn--small btn--danger", "Удалить зону"); rm.type = "button";
+        rm.onclick = function () {
+          if (!confirm("Удалить зону «" + (z.name.ru || "без названия") + "»?")) return;
+          D.zones.splice(n, 1); renderDelivery(); refreshBar();
+        };
+        head.appendChild(rm);
+      }
+      row.appendChild(head);
+      function fld(label, cls, get, set, bad) {
+        var f = el("label", "fld " + cls, label), i = el("input"); i.type = "text"; i.value = get();
+        if (cls === "fld--short") i.inputMode = "decimal";
+        var chk = function () { i.classList.toggle("bad", bad()); };
+        i.oninput = function () { set(i.value); chk(); refreshBar(); };
+        chk(); f.appendChild(i); row.appendChild(f);
+      }
+      [["ru", "Название по-русски *"], ["es", "Название по-испански *"], ["en", "По-английски"], ["uk", "По-украински"]].forEach(function (l) {
+        fld(l[1], "fld--half", function () { return z.name[l[0]]; }, function (v) { z.name[l[0]] = v; },
+          function () { return (l[0] === "ru" || l[0] === "es") && !z.name[l[0]].trim(); });
       });
+      fld("Почтовые индексы через запятую *", "fld--wide", function () { return z.codes; }, function (v) { z.codes = v; }, function () { return codesBad(z); });
+      row.appendChild(el("p", "hint zone__hint", "Можно писать целый индекс (03550) или его начало: «0300» подходит для 03000–03009. Если индекс подходит к двум зонам, берётся та, где он записан точнее."));
+      fld("Стоимость доставки, €", "fld--short", function () { return euro(z.fee); }, function (v) { z.fee = cents(v); }, function () { return z.fee == null; });
+      fld("Бесплатно от суммы, €", "fld--short", function () { return euro(z.freeFrom); }, function (v) { z.freeFrom = cents(v); }, function () { return z.freeFrom == null; });
       box.appendChild(row);
     });
-    box.appendChild(el("p", "hint", "Список зон и почтовых индексов меняет разработчик: напишите ему, если нужно добавить район."));
+    var add = el("button", "btn btn--ghost", "＋ Добавить зону"); add.type = "button";
+    add.onclick = function () {
+      D.zones.push({ id: "z" + Date.now().toString(36), name: { ru: "", es: "", en: "", uk: "" }, codes: "", fee: 590, freeFrom: 7000 });
+      renderDelivery(); refreshBar();
+      var all = document.querySelectorAll(".zone"); all[all.length - 1].scrollIntoView({ block: "center" });
+    };
+    box.appendChild(add);
+  }
+
+  // ---------- юр. данные ----------
+
+  function renderLegal() {
+    var box = $("legal-fields"); box.innerHTML = "";
+    LEGAL.forEach(function (f) {
+      var l = el("label", "fld", f[1]), i = el("input");
+      i.type = f[0] === "email" ? "email" : "text"; i.value = G[f[0]]; i.placeholder = f[2];
+      var chk = function () { i.classList.toggle("bad", f[0] === "email" && emailBad()); };
+      i.oninput = function () { G[f[0]] = i.value; chk(); refreshBar(); };
+      chk(); l.appendChild(i); box.appendChild(l);
+    });
+    box.appendChild(el("p", "hint", "Поля со звёздочкой обязательны: пока они пустые, на юридических страницах видна пометка «черновик». Дата обновления текстов ставится сама при публикации."));
   }
 
   // ---------- публикация ----------
 
   function publish() {
-    var ch = { products: {}, photos: [] };
-    C.products.forEach(function (p) {
+    var ch = { products: {}, photos: [], add: [], remove: [] };
+    allProducts().forEach(function (p) {
+      var e = E[p.id];
+      if (e.removed) { if (!isAdded(p)) ch.remove.push(p.id); return; }
       if (!productChanged(p)) return;
+      if (isAdded(p)) ch.add.push(p.id);
       ch.products[p.id] = result(p.id);
-      var ph = E[p.id].photo;
-      if (ph && photos[ph]) ch.photos.push({ path: ph, data: photos[ph].split(",")[1] });
+      if (infoChanged(p)) ch.products[p.id].info = e.info;
+      if (e.photo && photos[e.photo]) ch.photos.push({ path: e.photo, data: photos[e.photo].split(",")[1] });
     });
-    if (deliveryChanged()) ch.delivery = D;
+    if (deliveryChanged()) ch.delivery = {
+      minOrder: D.minOrder,
+      zones: zonesChanged() ? D.zones.map(function (z) { return { id: z.id, name: z.name, postalPrefixes: codesOf(z), fee: z.fee, freeFrom: z.freeFrom }; }) : undefined,
+    };
+    if (legalChanged()) ch.legal = G;
     if (promoChanged()) ch.promo = { text: P.text, until: P.until };
     var btn = $("publish"); btn.disabled = true; btn.textContent = "Публикую…";
     api("POST", ch).then(function (j) {
@@ -342,12 +508,12 @@
   function renderAll() {
     fillCatSelect($("cat"), "Все разделы");
     fillCatSelect($("bulk-cat"), "— раздел —");
-    renderProducts(); renderPromo(); renderDelivery(); refreshBar();
+    renderProducts(); renderPromo(); renderDelivery(); renderLegal(); refreshBar();
   }
 
   function showTab(name) {
     document.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tab === name)); });
-    ["products", "promo", "delivery"].forEach(function (t) { $("tab-" + t).hidden = t !== name; });
+    ["products", "promo", "delivery", "legal"].forEach(function (t) { $("tab-" + t).hidden = t !== name; });
     if (name === "products") renderProducts();
     if (name === "promo") renderSaleList();
     window.scrollTo(0, 0);
@@ -374,6 +540,7 @@
   $("bulk-apply").onclick = function () { bulk(true); };
   $("bulk-clear").onclick = function () { bulk(false); };
   $("publish").onclick = publish;
+  $("add-product").onclick = newProduct;
   $("discard").onclick = function () { if (confirm("Отменить все неопубликованные изменения?")) { load(C); renderAll(); } };
   window.addEventListener("beforeunload", function (ev) { if (C && !$("bar").hidden) { ev.preventDefault(); ev.returnValue = ""; } });
 
