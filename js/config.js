@@ -149,6 +149,7 @@ window.STORE = {
   assortment: [
     {
       icon: "🥟",
+      shopCat: "frozen", // категория в магазине (id из data/catalog.json)
       title: { es: "Congelados", ru: "Замороженные продукты", uk: "Заморожені продукти" },
       items: {
         es: "Pelmeni, varéniki, blinis rellenos, sirniki",
@@ -158,6 +159,7 @@ window.STORE = {
     },
     {
       icon: "🥛",
+      shopCat: "dairy", // категория в магазине (id из data/catalog.json)
       title: { es: "Lácteos", ru: "Молочные продукты", uk: "Молочні продукти" },
       items: {
         es: "Tvorog (requesón), kéfir, smetana, ryazhenka, quesos",
@@ -167,6 +169,7 @@ window.STORE = {
     },
     {
       icon: "🥓",
+      shopCat: "meat", // категория в магазине (id из data/catalog.json)
       title: { es: "Embutidos y salo", ru: "Колбасы и сало", uk: "Ковбаси та сало" },
       items: {
         es: "Salchichas, embutidos ahumados, salo, carnes curadas",
@@ -176,6 +179,7 @@ window.STORE = {
     },
     {
       icon: "🐟",
+      shopCat: "fish", // категория в магазине (id из data/catalog.json)
       title: { es: "Pescado y caviar", ru: "Рыба и икра", uk: "Риба та ікра" },
       items: {
         es: "Arenque, pescado seco y ahumado, caviar rojo, conservas",
@@ -185,6 +189,7 @@ window.STORE = {
     },
     {
       icon: "🍞",
+      shopCat: "bakery", // категория в магазине (id из data/catalog.json)
       title: { es: "Pan y repostería", ru: "Хлеб и выпечка", uk: "Хліб та випічка" },
       items: {
         es: "Pan de centeno, pan Borodinsky, tartas, pasteles",
@@ -194,6 +199,7 @@ window.STORE = {
     },
     {
       icon: "🌾",
+      shopCat: "pantry", // категория в магазине (id из data/catalog.json)
       title: { es: "Cereales y despensa", ru: "Крупы и бакалея", uk: "Крупи та бакалія" },
       items: {
         es: "Trigo sarraceno (grechka), sémola, harina, especias",
@@ -203,6 +209,7 @@ window.STORE = {
     },
     {
       icon: "🥒",
+      shopCat: "canned", // категория в магазине (id из data/catalog.json)
       title: { es: "Conservas caseras", ru: "Консервация", uk: "Консервація" },
       items: {
         es: "Pepinillos y tomates en salmuera, chucrut, adjika, mermeladas",
@@ -212,6 +219,7 @@ window.STORE = {
     },
     {
       icon: "🍬",
+      shopCat: "sweets", // категория в магазине (id из data/catalog.json)
       title: { es: "Dulces", ru: "Сладости", uk: "Солодощі" },
       items: {
         es: "Bombones, pryaniki, halva, galletas, chocolate",
@@ -221,6 +229,7 @@ window.STORE = {
     },
     {
       icon: "🥤",
+      shopCat: "drinks", // категория в магазине (id из data/catalog.json)
       title: { es: "Bebidas", ru: "Напитки", uk: "Напої" },
       items: {
         es: "Kvas, zumos, compotas, té, agua mineral",

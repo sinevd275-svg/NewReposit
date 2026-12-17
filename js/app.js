@@ -110,7 +110,8 @@
     var grid = $("assortment-grid");
     grid.innerHTML = "";
     S.assortment.forEach(function (c) {
-      var card = el("article", "card");
+      var card = el(c.shopCat ? "a" : "article", "card" + (c.shopCat ? " card--link" : ""));
+      if (c.shopCat) card.href = "shop.html#cat=" + c.shopCat;
       if (c.photo) {
         var img = el("img", "card__photo");
         img.src = c.photo; img.alt = loc(c.title); img.loading = "lazy";
