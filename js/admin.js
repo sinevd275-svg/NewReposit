@@ -13,6 +13,8 @@
   var D = null;        // правки доставки
   var P = null;        // правки объявления
   var G = null;        // юр. данные владельца
+  var H = null;        // картинки карточек на главной: id раздела → путь
+  var CARDS = ((window.STORE && window.STORE.assortment) || []).filter(function (a) { return a.shopCat; });
   var LEGAL = [
     ["holder", "Владелец *", "Имя и фамилии (если autónoma) или razón social компании"],
     ["nif", "NIF / CIF *", "Например 12345678Z или B12345678"],
@@ -75,6 +77,7 @@
       };
     });
     D = { minOrder: C.delivery.minOrder, zones: C.delivery.zones.map(zoneOf) };
+    H = clone(C.homePhotos || {});
     G = {}; LEGAL.forEach(function (f) { G[f[0]] = (C.legal && C.legal[f[0]]) || ""; });
     P = { text: clone((C.promo && C.promo.text) || {}), until: (C.promo && C.promo.until) || "" };
   }
@@ -131,6 +134,7 @@
     return LANGS.some(function (l) { return (P.text[l[0]] || "").trim() !== (old[l[0]] || ""); }) ||
       P.until !== ((C.promo && C.promo.until) || "");
   }
+  function homeChanged() { return JSON.stringify(H) !== JSON.stringify(C.homePhotos || {}); }
   function legalChanged() { return LEGAL.some(function (f) { return G[f[0]].trim() !== ((C.legal && C.legal[f[0]]) || ""); }); }
   function emailBad() { return !!G.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(G.email.trim()); }
   function errors() {
@@ -159,6 +163,7 @@
     if (deliveryChanged()) parts.push("доставка");
     if (promoChanged()) parts.push("объявление");
     if (legalChanged()) parts.push("юр. данные");
+    if (homeChanged()) parts.push("картинки на главной");
     var bad = errors();
     $("bar").hidden = !parts.length;
     $("bar-text").textContent = bad ? "Заполните или исправьте поля, выделенные красным (" + bad + ")" : "Не опубликовано: " + parts.join(", ");
@@ -217,15 +222,17 @@
     box.appendChild(btns);
   }
 
-  // Обрезаем по центру до квадрата 800×800 и сжимаем в JPEG.
-  function squarePhoto(file) {
+  // Обрезаем по центру до квадрата 800×800 (или 4:3 — 1000×750) и сжимаем в JPEG.
+  function squarePhoto(file, wide) {
     return new Promise(function (ok, fail) {
       var url = URL.createObjectURL(file), im = new Image();
       im.onload = function () {
-        var s = Math.min(im.naturalWidth, im.naturalHeight), out = Math.min(800, s);
-        var cv = document.createElement("canvas"); cv.width = cv.height = out;
-        var g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, out, out);
-        g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, out, out);
+        var r = wide ? 4 / 3 : 1, W = im.naturalWidth, Hh = im.naturalHeight;
+        var sw = Math.min(W, Hh * r), sh = sw / r;
+        var ow = Math.round(Math.min(wide ? 1000 : 800, sw)), oh = Math.round(ow / r);
+        var cv = document.createElement("canvas"); cv.width = ow; cv.height = oh;
+        var g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, ow, oh);
+        g.drawImage(im, (W - sw) / 2, (Hh - sh) / 2, sw, sh, 0, 0, ow, oh);
         URL.revokeObjectURL(url); ok(cv.toDataURL("image/jpeg", 0.85));
       };
       im.onerror = function () { URL.revokeObjectURL(url); fail(); };
@@ -463,6 +470,40 @@
     box.appendChild(add);
   }
 
+  // ---------- главная ----------
+
+  function renderHome() {
+    var box = $("home-cards"); box.innerHTML = "";
+    if (!CARDS.length) { box.appendChild(el("p", "empty", "Карточки не найдены.")); return; }
+    CARDS.forEach(function (a) {
+      var k = a.shopCat, card = el("div", "hcard");
+      card.classList.toggle("changed", (H[k] || null) !== ((C.homePhotos || {})[k] || null));
+      var img = el("div", "hcard__img");
+      if (H[k]) { var im = el("img"); im.src = photos[H[k]] || H[k]; im.alt = ""; img.appendChild(im); } else img.textContent = a.icon || "🛒";
+      card.appendChild(img);
+      var body = el("div", "hcard__body");
+      body.appendChild(el("strong", null, (a.title && (a.title.ru || a.title.es)) || k));
+      var btns = el("div", "hcard__btns");
+      var up = el("label", null, H[k] ? "Заменить" : "📷 Картинка"), inp = el("input");
+      inp.type = "file"; inp.accept = "image/*";
+      inp.onchange = function () {
+        var file = inp.files[0]; if (!file) return;
+        squarePhoto(file, true).then(function (data) {
+          if (H[k] && photos[H[k]]) delete photos[H[k]];
+          var path = "img/home/" + k + "-" + Date.now().toString(36) + ".jpg";
+          photos[path] = data; H[k] = path; renderHome(); refreshBar();
+        }).catch(function () { toast("Не получилось открыть это фото. Попробуйте JPG или PNG.", true); });
+      };
+      up.appendChild(inp); btns.appendChild(up);
+      if (H[k]) {
+        var rm = el("button", null, "Убрать"); rm.type = "button";
+        rm.onclick = function () { if (photos[H[k]]) delete photos[H[k]]; delete H[k]; renderHome(); refreshBar(); };
+        btns.appendChild(rm);
+      }
+      body.appendChild(btns); card.appendChild(body); box.appendChild(card);
+    });
+  }
+
   // ---------- юр. данные ----------
 
   function renderLegal() {
@@ -495,6 +536,15 @@
       zones: zonesChanged() ? D.zones.map(function (z) { return { id: z.id, name: z.name, postalPrefixes: codesOf(z), fee: z.fee, freeFrom: z.freeFrom }; }) : undefined,
     };
     if (legalChanged()) ch.legal = G;
+    if (homeChanged()) {
+      ch.homePhotos = {};
+      CARDS.forEach(function (a) {
+        var k = a.shopCat, now = H[k] || null, was = (C.homePhotos || {})[k] || null;
+        if (now === was) return;
+        ch.homePhotos[k] = now;
+        if (now && photos[now]) ch.photos.push({ path: now, data: photos[now].split(",")[1] });
+      });
+    }
     if (promoChanged()) ch.promo = { text: P.text, until: P.until };
     var btn = $("publish"); btn.disabled = true; btn.textContent = "Публикую…";
     api("POST", ch).then(function (j) {
@@ -508,12 +558,12 @@
   function renderAll() {
     fillCatSelect($("cat"), "Все разделы");
     fillCatSelect($("bulk-cat"), "— раздел —");
-    renderProducts(); renderPromo(); renderDelivery(); renderLegal(); refreshBar();
+    renderProducts(); renderPromo(); renderDelivery(); renderLegal(); renderHome(); refreshBar();
   }
 
   function showTab(name) {
     document.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tab === name)); });
-    ["products", "promo", "delivery", "legal"].forEach(function (t) { $("tab-" + t).hidden = t !== name; });
+    ["products", "promo", "delivery", "home", "legal"].forEach(function (t) { $("tab-" + t).hidden = t !== name; });
     if (name === "products") renderProducts();
     if (name === "promo") renderSaleList();
     window.scrollTo(0, 0);

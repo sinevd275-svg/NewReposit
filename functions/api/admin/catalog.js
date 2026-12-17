@@ -107,6 +107,17 @@ function applyChanges(catalog, ch) {
       });
     }
   }
+  if (ch.homePhotos) {
+    // Картинки карточек «Наш ассортимент» на главной: { id раздела из config.js: путь или null }.
+    const hp = { ...(catalog.homePhotos || {}) };
+    for (const [k, v] of Object.entries(ch.homePhotos)) {
+      if (!ID_RE.test(k)) throw new Error(`bad home card ${k}`);
+      if (v == null || v === "") delete hp[k];
+      else if (isPhotoPath(v)) hp[k] = v;
+      else throw new Error(`bad home photo ${k}`);
+    }
+    if (Object.keys(hp).length) catalog.homePhotos = hp; else delete catalog.homePhotos;
+  }
   if (ch.legal) {
     // Данные владельца для юридических страниц (legal.html).
     const lim = { holder: 150, nif: 20, domicile: 200, email: 120, phone: 40, registry: 300 };
@@ -160,7 +171,8 @@ export async function onRequestPost({ request, env }) {
 }
 
 async function buildFiles(gh, catalog, ch) {
-  const oldPhotos = new Set(catalog.products.map((p) => p.photo).filter(isPhotoPath));
+  const photosOf = (c) => [...c.products.map((p) => p.photo), ...Object.values(c.homePhotos || {})].filter(isPhotoPath);
+  const oldPhotos = new Set(photosOf(catalog));
   applyChanges(catalog, ch);
   const files = [];
   const uploaded = new Set();
@@ -171,12 +183,16 @@ async function buildFiles(gh, catalog, ch) {
   }
   for (const p of catalog.products)
     if (isPhotoPath(p.photo) && !oldPhotos.has(p.photo) && !uploaded.has(p.photo)) throw new Error(`photo missing ${p.photo}`);
+  for (const ph of Object.values(catalog.homePhotos || {}))
+    if (!oldPhotos.has(ph) && !uploaded.has(ph)) throw new Error(`photo missing ${ph}`);
   // Старые фото, которые больше нигде не используются, удаляем из репозитория.
-  const used = new Set(catalog.products.map((p) => p.photo));
+  const used = new Set(photosOf(catalog));
   const unused = [...oldPhotos].filter((p) => !used.has(p) && !uploaded.has(p));
   if (unused.length) {
-    let existing = [];
-    try { existing = (await gh.call("GET", `contents/img/products?ref=${encodeURIComponent(gh.branch)}`)).map((f) => f.path); } catch (e) {}
+    const existing = [];
+    for (const dir of new Set(unused.map((p) => p.slice(0, p.lastIndexOf("/"))))) {
+      try { existing.push(...(await gh.call("GET", `contents/${dir}?ref=${encodeURIComponent(gh.branch)}`)).map((f) => f.path)); } catch (e) {}
+    }
     for (const p of unused) if (existing.includes(p)) files.push({ path: p, delete: true });
   }
   files.push({ path: CATALOG_PATH, content: JSON.stringify(catalog, null, 2) + "\n" });

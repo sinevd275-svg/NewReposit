@@ -4,7 +4,7 @@
 // Переменные окружения: ADMIN_PASSWORD, GITHUB_TOKEN (fine-grained, доступ Contents: Read and write
 // только к этому репозиторию), необязательно GITHUB_REPO и GITHUB_BRANCH.
 export const CATALOG_PATH = "data/catalog.json";
-const PHOTO_RE = /^img\/products\/[a-z0-9_-]{1,60}\.(jpg|jpeg|png|webp)$/;
+const PHOTO_RE = /^img\/(products|home)\/[a-z0-9_-]{1,60}\.(jpg|jpeg|png|webp)$/;
 export const isPhotoPath = (p) => typeof p === "string" && PHOTO_RE.test(p);
 
 export const json = (data, status = 200) =>

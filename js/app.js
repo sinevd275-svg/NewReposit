@@ -251,5 +251,11 @@
 
   renderStatic();
   render();
+  // Картинки карточек ассортимента, загруженные в админке (data/catalog.json → homePhotos).
+  fetch("data/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
+    var hp = c.homePhotos || {}, changed = false;
+    S.assortment.forEach(function (a) { if (a.shopCat && hp[a.shopCat]) { a.photo = hp[a.shopCat]; changed = true; } });
+    if (changed) render();
+  }).catch(function () {});
   setInterval(renderHours, 60000);
 })();
