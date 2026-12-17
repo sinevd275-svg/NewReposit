@@ -515,7 +515,9 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
-    var db = $("demo-banner"); if (db) { db.hidden = !C.demo; db.textContent = t("demoBanner"); }
+    // Плашка «демо» больше не показывается (решение 2026-12-17). Флаг demo в catalog.json
+    // теперь влияет только на пометку «ТЕСТ» в Telegram.
+    var db = $("demo-banner"); if (db) db.hidden = true;
     var pb = $("promo-banner");
     if (pb) {
       var pr = C.promo, txt = pr && pr.text && (pr.text[lang] || pr.text.es || pr.text.ru || pr.text.en || pr.text.uk);
