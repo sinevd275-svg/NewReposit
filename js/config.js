@@ -237,5 +237,27 @@ window.STORE = {
         uk: "Квас, соки, компоти, чай, мінеральна вода",
       },
     },
+    {
+      icon: "🍷",
+      shopCat: "alcohol",
+      title: { es: "Bebidas alcohólicas", en: "Alcoholic drinks", ru: "Алкоголь", uk: "Алкоголь" },
+      items: {
+        es: "Vodka, cerveza, vino y cava (solo mayores de 18 años)",
+        en: "Vodka, beer, wine and cava (18+ only)",
+        ru: "Водка, пиво, вино и игристое (только 18+)",
+        uk: "Горілка, пиво, вино та ігристе (тільки 18+)",
+      },
+    },
+    {
+      icon: "🥨",
+      shopCat: "snacks",
+      title: { es: "Snacks", en: "Snacks", ru: "Снеки", uk: "Снеки" },
+      items: {
+        es: "Patatas fritas, picatostes, palitos, semillas y frutos secos",
+        en: "Crisps, croutons, sticks, seeds and nuts",
+        ru: "Чипсы, сухарики, палочки, семечки и орехи",
+        uk: "Чипси, сухарики, палички, насіння та горіхи",
+      },
+    },
   ],
 };
