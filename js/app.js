@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var S = window.STORE;
-  var LANGS = ["es", "ru", "uk"];
+  var LANGS = ["es", "en", "ru", "uk"];
   var lang = pickLang();
 
   function $(id) { return document.getElementById(id); }
@@ -27,6 +27,7 @@
       if (nav[i] === "uk") return "uk";
       if (nav[i] === "ru" || nav[i] === "be") return "ru";
       if (nav[i] === "es" || nav[i] === "ca") return "es";
+      if (nav[i] === "en") return "en";
     }
     return "es";
   }
@@ -38,12 +39,18 @@
   /* ---------- static (language-independent) parts ---------- */
   function renderStatic() {
     document.querySelectorAll('[data-store="name"]').forEach(function (n) { n.textContent = S.name; });
-    $("logo").src = $("hero-logo").src = S.logo;
-    $("logo").alt = $("hero-logo").alt = S.name;
+    document.querySelectorAll(".hero__title").forEach(function (n) { n.textContent = S.heroName || S.name; });
+    $("hero-logo").src = S.logo;
+    $("hero-logo").alt = S.name;
     ["hero-address", "dir-address", "c-address"].forEach(function (id) { $(id).textContent = fullAddress; });
     $("year").textContent = new Date().getFullYear();
 
-    $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+    // Карта Google грузится только по нажатию (без этого Google ставит cookies без согласия)
+    $("map-load").onclick = function () {
+      $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+      $("map").hidden = false;
+      $("map-load").hidden = true;
+    };
     $("nav-google").href = S.googleMapsUrl ||
       "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest);
     $("nav-apple").href = "https://maps.apple.com/?daddr=" + encodeURIComponent(dest) + "&q=" + encodeURIComponent(S.name);
@@ -108,7 +115,8 @@
     var grid = $("assortment-grid");
     grid.innerHTML = "";
     S.assortment.forEach(function (c) {
-      var card = el("article", "card");
+      var card = el(c.shopCat ? "a" : "article", "card" + (c.shopCat ? " card--link" : ""));
+      if (c.shopCat) card.href = "shop.html#cat=" + c.shopCat;
       if (c.photo) {
         var img = el("img", "card__photo");
         img.src = c.photo; img.alt = loc(c.title); img.loading = "lazy";
@@ -243,5 +251,11 @@
 
   renderStatic();
   render();
+  // Картинки карточек ассортимента, загруженные в админке (data/catalog.json → homePhotos).
+  fetch("data/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
+    var hp = c.homePhotos || {}, changed = false;
+    S.assortment.forEach(function (a) { if (a.shopCat && hp[a.shopCat]) { a.photo = hp[a.shopCat]; changed = true; } });
+    if (changed) render();
+  }).catch(function () {});
   setInterval(renderHours, 60000);
 })();
