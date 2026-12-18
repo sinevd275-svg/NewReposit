@@ -821,5 +821,13 @@
     }
   ],
   "ivaDefault": 10,
-  "_ivaNote": "IVA: ставка по умолчанию ivaDefault, у категории поле iva (наследуется подкатегориями), у товара iva перекрывает категорию. Цены в каталоге конечные, с IVA. Ставки проверить у гестора."
+  "_ivaNote": "IVA: ставка по умолчанию ivaDefault, у категории поле iva (наследуется подкатегориями), у товара iva перекрывает категорию. Цены в каталоге конечные, с IVA. Ставки проверить у гестора.",
+  "legal": {
+    "holder": "Max Blumberg Shaydullin",
+    "nif": "04716300N",
+    "domicile": "Calle José Gutiérrez Petén, 45, local TEPEMOK",
+    "email": "tepemokalicante@gmail.com",
+    "phone": "611409119",
+    "updated": "2026-12-18"
+  }
 }
