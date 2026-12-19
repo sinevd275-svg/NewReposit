@@ -64,6 +64,17 @@
     } else {
       $("cta-call").hidden = $("c-phone-wrap").hidden = $("c-phone-label").hidden = true;
     }
+    if (S.phone2) {
+      $("c-phone2").href = "tel:" + digits(S.phone2);
+      $("c-phone2").textContent = S.phone2;
+      $("c-phone2-wrap").hidden = false;
+    }
+    if (S.email) {
+      $("c-email").href = "mailto:" + S.email;
+      $("c-email").textContent = S.email;
+    } else {
+      $("c-email-label").hidden = $("c-email-wrap").hidden = true;
+    }
     if (S.whatsapp) $("cta-wa").href = "https://wa.me/" + digits(S.whatsapp).replace("+", "");
     else $("cta-wa").hidden = true;
 
@@ -73,7 +84,6 @@
       S.telegram && ["Telegram", "https://t.me/" + S.telegram, "tg"],
       S.instagram && ["Instagram", "https://instagram.com/" + S.instagram, "ig"],
       S.facebook && ["Facebook", S.facebook, "fb"],
-      S.email && ["E-mail", "mailto:" + S.email, "mail"],
     ].filter(Boolean);
     links.forEach(function (l) {
       var a = el("a", "chip chip--" + l[2], l[0]);
@@ -160,7 +170,14 @@
     (S.transport || []).forEach(function (x) {
       var li = el("li");
       li.appendChild(el("span", "transport__icon", x.icon));
-      li.appendChild(el("span", null, loc(x.text)));
+      var txt = el("span", null, loc(x.text));
+      if (x.link) {
+        txt.appendChild(document.createTextNode(" "));
+        var a = el("a", null, loc(x.linkText) || x.link);
+        a.href = x.link; a.target = "_blank"; a.rel = "noopener";
+        txt.appendChild(a);
+      }
+      li.appendChild(txt);
       tr.appendChild(li);
     });
 

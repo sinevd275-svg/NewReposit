@@ -33,10 +33,11 @@ window.STORE = {
   geo: null,
 
   // TODO: контакты. Пустые значения ("") автоматически скрываются на сайте.
-  phone: "", // TODO, например: "+34 600 000 000"
+  phone: "+34 611 40 91 19",
+  phone2: "+34 611 45 46 46", // второй телефон (необязательно)
   whatsapp: "", // TODO
   telegram: "", // например: "tienda_alicante" (без @)
-  email: "",
+  email: "tepemokalicante@gmail.com",
   instagram: "", // например: "tienda_alicante"
   facebook: "", // полная ссылка
 
@@ -67,10 +68,10 @@ window.STORE = {
 
   // Короткое описание под названием
   tagline: {
-    es: "Supermercado de comida rusa y ucraniana en Alicante",
-    en: "Russian and Ukrainian grocery store in Alicante",
-    ru: "Супермаркет русских и украинских продуктов в Аликанте",
-    uk: "Супермаркет українських та російських продуктів в Аліканте",
+    es: "Supermercado de productos ucranianos, polacos, lituanos, letones, estonios, rusos, armenios, georgianos y de otros países",
+    en: "Supermarket of Ukrainian, Polish, Lithuanian, Latvian, Estonian, Russian, Armenian, Georgian and other countries' products",
+    ru: "Супермаркет украинских, польских, литовских, латвийских, эстонских, русских, армянских, грузинских продуктов и продуктов других стран",
+    uk: "Супермаркет українських, польських, литовських, латвійських, естонських, російських, вірменських, грузинських продуктів і продуктів інших країн",
   },
 
   // ---------------- КАК ДОБРАТЬСЯ ----------------
@@ -122,10 +123,10 @@ window.STORE = {
     {
       icon: "🚍",
       text: {
-        es: "Autobús 08: parada Calderón–Pl. España, 5 min a pie. Autobús L24: parada Mercado–Calderón, 5 min. Autobús 04: parada Plaza Tordera, 3 min.",
-        en: "Bus 08: Calderón–Pl. España stop, 5 min walk. Bus L24: Mercado–Calderón stop, 5 min. Bus 04: Plaza Tordera stop, 3 min.",
-        ru: "Автобус 08: остановка Calderón–Pl. España, 5 мин пешком. Автобус L24: остановка Mercado–Calderón, 5 мин. Автобус 04: остановка Plaza Tordera, 3 мин.",
-        uk: "Автобус 08: зупинка Calderón–Pl. España, 5 хв пішки. Автобус L24: зупинка Mercado–Calderón, 5 хв. Автобус 04: зупинка Plaza Tordera, 3 хв.",
+        es: "Autobús 08: parada Calderón–Pl. España, 5 min a pie. Autobús L24: parada Mercado–Calderón, 5 min. Autobús 04: parada Plaza Tordera, 3 min. También el autobús 23.",
+        en: "Bus 08: Calderón–Pl. España stop, 5 min walk. Bus L24: Mercado–Calderón stop, 5 min. Bus 04: Plaza Tordera stop, 3 min. Bus 23 also stops nearby.",
+        ru: "Автобус 08: остановка Calderón–Pl. España, 5 мин пешком. Автобус L24: остановка Mercado–Calderón, 5 мин. Автобус 04: остановка Plaza Tordera, 3 мин. Также автобус 23.",
+        uk: "Автобус 08: зупинка Calderón–Pl. España, 5 хв пішки. Автобус L24: зупинка Mercado–Calderón, 5 хв. Автобус 04: зупинка Plaza Tordera, 3 хв. Також автобус 23.",
       },
     },
     {
@@ -140,11 +141,13 @@ window.STORE = {
     {
       icon: "🅿️",
       text: {
-        es: "Aparcamiento: solo de pago, en la calle o en parkings cercanos. En horas punta puede costar encontrar sitio.",
-        en: "Parking: paid only, on the street or in nearby car parks. It can be hard to find a space at peak times.",
-        ru: "Парковка: только платная, на улице или в ближайших паркингах. В часы пик найти место бывает сложно.",
-        uk: "Паркування: лише платне, на вулиці або в найближчих паркінгах. У години пік знайти місце буває складно.",
+        es: "Aparcamiento: solo de pago, en la calle o en parkings cercanos. En horas punta puede costar encontrar sitio. Parking de pago cercano:",
+        en: "Parking: paid only, on the street or in nearby car parks. It can be hard to find a space at peak times. Nearby paid car park:",
+        ru: "Парковка: только платная, на улице или в ближайших паркингах. В часы пик найти место бывает сложно. Платный паркинг рядом:",
+        uk: "Паркування: лише платне, на вулиці або в найближчих паркінгах. У години пік знайти місце буває складно. Платний паркінг поруч:",
       },
+      link: "https://maps.app.goo.gl/tn8CZ6LapBWpnsct8",
+      linkText: { es: "Parking La Lonja (mapa)", en: "La Lonja car park (map)", ru: "Parking La Lonja (на карте)", uk: "Parking La Lonja (на мапі)" },
     },
     {
       icon: "💳",
