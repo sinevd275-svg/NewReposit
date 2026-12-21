@@ -90,20 +90,20 @@ window.STORE = {
       icon: "🚌",
       photo: "img/route/1.jpg",
       text: {
-        es: "Llegue en autobús o TRAM a una de las paradas cercanas: Calderón–Pl. España (línea 08), Mercado–Calderón (L24), Plaza Tordera (04) o Mercat (TRAM L2).",
-        en: "Take a bus or the TRAM to one of the nearby stops: Calderón–Pl. España (line 08), Mercado–Calderón (L24), Plaza Tordera (04) or Mercat (TRAM L2).",
-        ru: "Доезжайте на автобусе или трамвае до одной из ближайших остановок: Calderón–Pl. España (автобус 08), Mercado–Calderón (L24), Plaza Tordera (04) или Mercat (трамвай L2).",
-        uk: "Доїжджайте автобусом або трамваєм до однієї з найближчих зупинок: Calderón–Pl. España (автобус 08), Mercado–Calderón (L24), Plaza Tordera (04) або Mercat (трамвай L2).",
+        es: "Llegue en autobús o TRAM a una de las paradas cercanas: Calderón–Pl. España (línea 08), Mercado–Calderón (L24), Plaza Tordera (04), Jaime II 1 – Estación Mercado (L23) o Mercat (TRAM L2).",
+        en: "Take a bus or the TRAM to one of the nearby stops: Calderón–Pl. España (line 08), Mercado–Calderón (L24), Plaza Tordera (04), Jaime II 1 – Estación Mercado (L23) or Mercat (TRAM L2).",
+        ru: "Доезжайте на автобусе или трамвае до одной из ближайших остановок: Calderón–Pl. España (автобус 08), Mercado–Calderón (L24), Plaza Tordera (04), Jaime II 1 – Estación Mercado (L23) или Mercat (трамвай L2).",
+        uk: "Доїжджайте автобусом або трамваєм до однієї з найближчих зупинок: Calderón–Pl. España (автобус 08), Mercado–Calderón (L24), Plaza Tordera (04), Jaime II 1 – Estación Mercado (L23) або Mercat (трамвай L2).",
       },
     },
     {
       icon: "🚶",
       photo: "img/route/2.jpg",
       text: {
-        es: "Desde la parada son de 3 a 6 minutos a pie. Los botones Google Maps, Apple Maps y Waze de arriba le muestran la ruta.",
-        en: "From the stop it is a 3–6 minute walk. The Google Maps, Apple Maps and Waze buttons above show you the way.",
-        ru: "От остановки 3–6 минут пешком. Кнопки Google Maps, Apple Maps и Waze выше покажут маршрут.",
-        uk: "Від зупинки 3–6 хвилин пішки. Кнопки Google Maps, Apple Maps і Waze вище покажуть маршрут.",
+        es: "Desde la parada son de 3 a 7 minutos a pie. Los botones Google Maps, Apple Maps y Waze de arriba le muestran la ruta.",
+        en: "From the stop it is a 3–7 minute walk. The Google Maps, Apple Maps and Waze buttons above show you the way.",
+        ru: "От остановки 3–7 минут пешком. Кнопки Google Maps, Apple Maps и Waze выше покажут маршрут.",
+        uk: "Від зупинки 3–7 хвилин пішки. Кнопки Google Maps, Apple Maps і Waze вище покажуть маршрут.",
       },
     },
     {
@@ -123,10 +123,10 @@ window.STORE = {
     {
       icon: "🚍",
       text: {
-        es: "Autobús 08: parada Calderón–Pl. España, 5 min a pie. Autobús L24: parada Mercado–Calderón, 5 min. Autobús 04: parada Plaza Tordera, 3 min. También el autobús 23.",
-        en: "Bus 08: Calderón–Pl. España stop, 5 min walk. Bus L24: Mercado–Calderón stop, 5 min. Bus 04: Plaza Tordera stop, 3 min. Bus 23 also stops nearby.",
-        ru: "Автобус 08: остановка Calderón–Pl. España, 5 мин пешком. Автобус L24: остановка Mercado–Calderón, 5 мин. Автобус 04: остановка Plaza Tordera, 3 мин. Также автобус 23.",
-        uk: "Автобус 08: зупинка Calderón–Pl. España, 5 хв пішки. Автобус L24: зупинка Mercado–Calderón, 5 хв. Автобус 04: зупинка Plaza Tordera, 3 хв. Також автобус 23.",
+        es: "Autobús 08: parada Calderón–Pl. España, 5 min a pie. Autobús L24: parada Mercado–Calderón, 5 min. Autobús 04: parada Plaza Tordera, 3 min. Autobús L23: parada Jaime II 1 – Estación Mercado, 7 min.",
+        en: "Bus 08: Calderón–Pl. España stop, 5 min walk. Bus L24: Mercado–Calderón stop, 5 min. Bus 04: Plaza Tordera stop, 3 min. Bus L23: Jaime II 1 – Estación Mercado stop, 7 min.",
+        ru: "Автобус 08: остановка Calderón–Pl. España, 5 мин пешком. Автобус L24: остановка Mercado–Calderón, 5 мин. Автобус 04: остановка Plaza Tordera, 3 мин. Автобус L23: остановка Jaime II 1 – Estación Mercado, 7 мин.",
+        uk: "Автобус 08: зупинка Calderón–Pl. España, 5 хв пішки. Автобус L24: зупинка Mercado–Calderón, 5 хв. Автобус 04: зупинка Plaza Tordera, 3 хв. Автобус L23: зупинка Jaime II 1 – Estación Mercado, 7 хв.",
       },
     },
     {
