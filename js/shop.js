@@ -130,6 +130,7 @@
   function pickLang() {
     var q = new URLSearchParams(location.search).get("lang");
     if (LANGS.indexOf(q) >= 0) return q;
+    if (window.isBot) return "es";
     try { var s = localStorage.getItem("lang"); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
     var nav = (navigator.languages || [navigator.language || "es"]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
     for (var i = 0; i < nav.length; i++) {
@@ -515,6 +516,7 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    if (window.applySeo) window.applySeo("shop", lang);
     // Плашка «демо» больше не показывается (решение 2026-12-17). Флаг demo в catalog.json
     // теперь влияет только на пометку «ТЕСТ» в Telegram.
     var db = $("demo-banner"); if (db) db.hidden = true;

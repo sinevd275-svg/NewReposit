@@ -25,6 +25,7 @@ window.STORE = {
   },
 
   // Карточка магазина в Google Maps (ссылка открывает именно её).
+  siteUrl: "https://tepemokalicante.es", // основной адрес сайта (для Google)
   googleMapsUrl: "https://maps.google.com/?cid=4918276054801401603",
 
   // Необязательно: точные координаты входа (уточняют кнопки Apple Maps / Waze).

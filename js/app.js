@@ -18,6 +18,7 @@
   function pickLang() {
     var q = new URLSearchParams(location.search).get("lang");
     if (LANGS.indexOf(q) >= 0) return q;
+    if (window.isBot) return "es";
     try {
       var saved = localStorage.getItem("lang");
       if (LANGS.indexOf(saved) >= 0) return saved;
@@ -118,7 +119,7 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     $("tagline").textContent = loc(S.tagline);
-    document.title = S.name + " · " + loc(S.tagline);
+    if (window.applySeo) window.applySeo("home", lang); else document.title = S.name + " · " + loc(S.tagline);
     $("landmark").textContent = loc(S.landmark);
 
     // assortment
@@ -247,7 +248,14 @@
       "@type": "GroceryStore",
       name: S.name,
       image: new URL(S.logo, location.href).href,
+      url: S.siteUrl || location.origin + "/",
       telephone: S.phone || undefined,
+      email: S.email || undefined,
+      description: loc(S.tagline),
+      logo: new URL("img/icon-512.png", location.href).href,
+      contactPoint: [S.phone, S.phone2].filter(Boolean).map(function (n) { return { "@type": "ContactPoint", telephone: n, contactType: "customer service", availableLanguage: ["es", "ru", "uk", "en"] }; }),
+      currenciesAccepted: "EUR",
+      paymentAccepted: "Cash, Credit Card, Contactless",
       address: {
         "@type": "PostalAddress",
         streetAddress: S.address.street,
