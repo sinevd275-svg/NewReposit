@@ -274,20 +274,20 @@
   "products": [
     {
       "id": "nmy338gjb",
+      "price": 1495,
+      "new": true,
+      "photo": "img/products/nmy338gjb-my338ixe.jpg",
       "cat": "pantry",
       "brand": "Bob Snail",
       "emoji": "🥫",
-      "price": 1495,
       "unit": "pcs",
       "pack": "145 g",
       "name": {
-        "es": "Cereales con frutas y bayas",
-        "en": "Cereals with fruit & berries",
-        "ru": "Хлопья с фруктами и ягодами",
-        "uk": "Пластівці з фруктами та ягодами"
-      },
-      "new": true,
-      "photo": "img/products/nmy338gjb-my338ixe.jpg"
+        "es": "Regalo Navidad",
+        "en": "fruit & berries",
+        "ru": "Подарок",
+        "uk": "з фруктами та ягодами"
+      }
     },
     {
       "id": "p001",
