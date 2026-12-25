@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var S = window.STORE;
-  var LANGS = ["es", "ru", "uk"];
+  var LANGS = ["es", "en", "ru", "uk"];
   var lang = pickLang();
 
   function $(id) { return document.getElementById(id); }
@@ -18,6 +18,7 @@
   function pickLang() {
     var q = new URLSearchParams(location.search).get("lang");
     if (LANGS.indexOf(q) >= 0) return q;
+    if (window.isBot) return "es";
     try {
       var saved = localStorage.getItem("lang");
       if (LANGS.indexOf(saved) >= 0) return saved;
@@ -27,6 +28,7 @@
       if (nav[i] === "uk") return "uk";
       if (nav[i] === "ru" || nav[i] === "be") return "ru";
       if (nav[i] === "es" || nav[i] === "ca") return "es";
+      if (nav[i] === "en") return "en";
     }
     return "es";
   }
@@ -38,12 +40,18 @@
   /* ---------- static (language-independent) parts ---------- */
   function renderStatic() {
     document.querySelectorAll('[data-store="name"]').forEach(function (n) { n.textContent = S.name; });
-    $("logo").src = $("hero-logo").src = S.logo;
-    $("logo").alt = $("hero-logo").alt = S.name;
+    document.querySelectorAll(".hero__title").forEach(function (n) { n.textContent = S.heroName || S.name; });
+    $("hero-logo").src = S.logo;
+    $("hero-logo").alt = S.name;
     ["hero-address", "dir-address", "c-address"].forEach(function (id) { $(id).textContent = fullAddress; });
     $("year").textContent = new Date().getFullYear();
 
-    $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+    // Карта Google грузится только по нажатию (без этого Google ставит cookies без согласия)
+    $("map-load").onclick = function () {
+      $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(placeQuery) + "&z=17&output=embed";
+      $("map").hidden = false;
+      $("map-load").hidden = true;
+    };
     $("nav-google").href = S.googleMapsUrl ||
       "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest);
     $("nav-apple").href = "https://maps.apple.com/?daddr=" + encodeURIComponent(dest) + "&q=" + encodeURIComponent(S.name);
@@ -57,6 +65,17 @@
     } else {
       $("cta-call").hidden = $("c-phone-wrap").hidden = $("c-phone-label").hidden = true;
     }
+    if (S.phone2) {
+      $("c-phone2").href = "tel:" + digits(S.phone2);
+      $("c-phone2").textContent = S.phone2;
+      $("c-phone2-wrap").hidden = false;
+    }
+    if (S.email) {
+      $("c-email").href = "mailto:" + S.email;
+      $("c-email").textContent = S.email;
+    } else {
+      $("c-email-label").hidden = $("c-email-wrap").hidden = true;
+    }
     if (S.whatsapp) $("cta-wa").href = "https://wa.me/" + digits(S.whatsapp).replace("+", "");
     else $("cta-wa").hidden = true;
 
@@ -66,7 +85,6 @@
       S.telegram && ["Telegram", "https://t.me/" + S.telegram, "tg"],
       S.instagram && ["Instagram", "https://instagram.com/" + S.instagram, "ig"],
       S.facebook && ["Facebook", S.facebook, "fb"],
-      S.email && ["E-mail", "mailto:" + S.email, "mail"],
     ].filter(Boolean);
     links.forEach(function (l) {
       var a = el("a", "chip chip--" + l[2], l[0]);
@@ -101,14 +119,15 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     $("tagline").textContent = loc(S.tagline);
-    document.title = S.name + " · " + loc(S.tagline);
+    if (window.applySeo) window.applySeo("home", lang); else document.title = S.name + " · " + loc(S.tagline);
     $("landmark").textContent = loc(S.landmark);
 
     // assortment
     var grid = $("assortment-grid");
     grid.innerHTML = "";
     S.assortment.forEach(function (c) {
-      var card = el("article", "card");
+      var card = el(c.shopCat ? "a" : "article", "card" + (c.shopCat ? " card--link" : ""));
+      if (c.shopCat) card.href = "shop.html#cat=" + c.shopCat;
       if (c.photo) {
         var img = el("img", "card__photo");
         img.src = c.photo; img.alt = loc(c.title); img.loading = "lazy";
@@ -152,7 +171,14 @@
     (S.transport || []).forEach(function (x) {
       var li = el("li");
       li.appendChild(el("span", "transport__icon", x.icon));
-      li.appendChild(el("span", null, loc(x.text)));
+      var txt = el("span", null, loc(x.text));
+      if (x.link) {
+        txt.appendChild(document.createTextNode(" "));
+        var a = el("a", null, loc(x.linkText) || x.link);
+        a.href = x.link; a.target = "_blank"; a.rel = "noopener";
+        txt.appendChild(a);
+      }
+      li.appendChild(txt);
       tr.appendChild(li);
     });
 
@@ -222,7 +248,14 @@
       "@type": "GroceryStore",
       name: S.name,
       image: new URL(S.logo, location.href).href,
+      url: S.siteUrl || location.origin + "/",
       telephone: S.phone || undefined,
+      email: S.email || undefined,
+      description: loc(S.tagline),
+      logo: new URL("img/icon-512.png", location.href).href,
+      contactPoint: [S.phone, S.phone2].filter(Boolean).map(function (n) { return { "@type": "ContactPoint", telephone: n, contactType: "customer service", availableLanguage: ["es", "ru", "uk", "en"] }; }),
+      currenciesAccepted: "EUR",
+      paymentAccepted: "Cash, Credit Card, Contactless",
       address: {
         "@type": "PostalAddress",
         streetAddress: S.address.street,
@@ -243,5 +276,11 @@
 
   renderStatic();
   render();
+  // Картинки карточек ассортимента, загруженные в админке (data/catalog.json → homePhotos).
+  fetch("data/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
+    var hp = c.homePhotos || {}, changed = false;
+    S.assortment.forEach(function (a) { if (a.shopCat && hp[a.shopCat]) { a.photo = hp[a.shopCat]; changed = true; } });
+    if (changed) render();
+  }).catch(function () {});
   setInterval(renderHours, 60000);
 })();
