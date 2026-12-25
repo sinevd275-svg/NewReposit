@@ -45,9 +45,10 @@
         <select id="cat"></select>
         <label class="chk"><input type="checkbox" id="only-sale"> Только акции</label>
         <label class="chk"><input type="checkbox" id="no-photo"> Без фото</label>
-        <button class="btn" type="button" id="add-product">＋ Новый товар</button>
+        <button class="btn" type="button" id="scan-product">📷 Сканировать товар</button>
+        <button class="btn btn--ghost" type="button" id="add-product">＋ Вручную</button>
       </div>
-      <p class="hint">Цены — итоговые, с IVA. Фото лучше квадратное: оно само обрежется по центру до квадрата.</p>
+      <p class="hint">«Сканировать товар»: сфотографируйте упаковку спереди, название и фото на белом фоне подставятся сами, останется указать цену. Цены — итоговые, с IVA.</p>
       <div id="products"></div>
     </section>
 
@@ -118,7 +119,21 @@
   </div>
   <div class="toast" id="toast" hidden></div>
 
+  <div class="scan" id="scan" role="dialog" aria-modal="true" aria-label="Сканирование товара" hidden>
+    <div class="scan__view">
+      <video id="scan-video" autoplay muted playsinline></video>
+      <div class="scan__frame"></div>
+    </div>
+    <p class="scan__note" id="scan-note"></p>
+    <div class="scan__btns">
+      <button type="button" id="scan-close">Закрыть</button>
+      <button type="button" class="scan__shot" id="scan-shot" aria-label="Сфотографировать"></button>
+      <label>Из галереи<input type="file" id="scan-file" accept="image/*"></label>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
+  <script src="js/scan.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

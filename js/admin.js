@@ -44,8 +44,8 @@
     clearTimeout(toast.timer); toast.timer = setTimeout(function () { t.hidden = true; }, bad ? 7000 : 5000);
   }
 
-  function api(method, body) {
-    return fetch(API, {
+  function api(method, body, url) {
+    return fetch(url || API, {
       method: method,
       headers: Object.assign({ Authorization: "Bearer " + pass }, body ? { "Content-Type": "application/json" } : {}),
       body: body ? JSON.stringify(body) : undefined,
@@ -95,7 +95,7 @@
   function isAdded(p) { return added.indexOf(p) >= 0; }
   function infoChanged(p) { return isAdded(p) || JSON.stringify(E[p.id].info) !== JSON.stringify(infoOf(p)); }
 
-  function newProduct() {
+  function newProduct(scanned) {
     var id = "n" + Date.now().toString(36);
     var p = { id: id };
     added.unshift(p);
@@ -103,8 +103,103 @@
       info: { name: { ru: "", es: "", en: "", uk: "" }, brand: "", pack: "", cat: "", unit: "pcs", emoji: "" } };
     $("q").value = ""; $("cat").value = ""; $("only-sale").checked = false; $("no-photo").checked = false;
     renderProducts(); refreshBar(); window.scrollTo(0, 0);
-    var first = document.querySelector('[data-id="' + id + '"] .info input'); if (first) first.focus();
+    var first = document.querySelector('[data-id="' + id + '"] .info input'); if (first && !scanned) first.focus();
+    return p;
   }
+
+  // ---------- сканирование ----------
+
+  // Снимок камерой → новая карточка: фото на белом фоне и поля, прочитанные с упаковки.
+  // Цены на упаковке нет, её вводит хозяйка.
+  function scanProduct() {
+    window.Scan.preload().catch(function () {}); // пока наводят камеру, нейросеть успевает загрузиться
+    window.Scan.camera().then(function (shot) {
+      if (!shot) return;
+      var p = newProduct(true), e = E[p.id];
+      setPhoto(p, shot);
+      e.status = { text: "Читаю упаковку…" };
+      whiten(p);
+      refreshRow(p);
+      shrink(shot).then(function (data) {
+        return api("POST", { image: data.split(",")[1] }, "/api/admin/recognize");
+      }).then(function (j) {
+        if (E[p.id] !== e) return; // карточку удалили, пока ждали ответ
+        if (!j.product) { e.status = { text: "Не удалось понять, что это за товар. Заполните название сами или переснимите.", bad: true }; return; }
+        fillInfo(e.info, j.product);
+        var same = twin(p);
+        e.status = same
+          ? { text: "Похоже, такой товар уже есть: «" + E[same.id].info.name.ru + "». Проверьте, чтобы не добавить его дважды.", bad: true }
+          : { text: "Заполнено по фото. Проверьте название, фасовку и раздел и укажите цену." };
+      }).catch(function (err) {
+        if (E[p.id] !== e) return;
+        e.status = { bad: true, text: err.status === 501
+          ? "Чтение упаковки ещё не включено на сервере (привязка AI в Cloudflare). Заполните название сами."
+          : err.status === 401 ? explain(err)
+          : "Не удалось прочитать упаковку. Заполните название сами или попробуйте ещё раз позже." };
+      }).then(function () { if (E[p.id] === e) { refreshRow(p); refreshBar(); } });
+    }).catch(function () { toast("Не получилось открыть это фото. Попробуйте JPG или PNG.", true); });
+  }
+
+  // Заполняем только пустые поля: то, что хозяйка успела ввести, не трогаем.
+  function fillInfo(i, a) {
+    LANGS.forEach(function (l) { if (!i.name[l[0]].trim()) i.name[l[0]] = a.name[l[0]] || ""; });
+    if (!i.brand.trim()) i.brand = a.brand;
+    if (!i.pack.trim()) i.pack = a.pack;
+    if (!i.cat) { i.cat = a.cat; i.unit = a.unit; }
+  }
+
+  function twin(p) {
+    function key(i) { return [i.name.ru, i.brand, i.pack].join("|").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-яіїєґ0-9|]/g, ""); }
+    var k = key(E[p.id].info);
+    return allProducts().filter(function (x) { return x !== p && !E[x.id].removed && key(E[x.id].info) === k; })[0];
+  }
+
+  // Для чтения упаковки хватает 1000 точек, а отправляется быстрее.
+  function shrink(src) {
+    return new Promise(function (ok, fail) {
+      var im = new Image();
+      im.onload = function () {
+        var W = im.naturalWidth, Hh = im.naturalHeight, z = Math.min(1, 1000 / Math.max(W, Hh));
+        var cv = document.createElement("canvas"); cv.width = Math.round(W * z); cv.height = Math.round(Hh * z);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL("image/jpeg", 0.85));
+      };
+      im.onerror = fail; im.src = src;
+    });
+  }
+
+  function setPhoto(p, data) {
+    var e = E[p.id];
+    if (e.photo && photos[e.photo]) delete photos[e.photo];
+    var path = "img/products/" + p.id.toLowerCase().replace(/[^a-z0-9_-]/g, "") + "-" + Date.now().toString(36) + ".jpg";
+    photos[path] = data; e.photo = path;
+  }
+
+  // Убирает фон с текущего фото товара. Исходный снимок остаётся: к нему можно вернуться.
+  function whiten(p) {
+    var e = E[p.id], src = photos[e.photo] || e.photo, path = e.photo;
+    e.busy = true;
+    window.Scan.cutout(src).then(function (r) {
+      if (E[p.id] !== e || e.photo !== path) return;
+      e.original = src; e.white = true; setPhoto(p, r.data);
+      if (!r.ok) toast("Фон убран неуверенно, проверьте фото. Лучше переснять: товар целиком в рамке, на ровном фоне.", true);
+    }).catch(function () {
+      if (E[p.id] === e) toast("Не удалось убрать фон, осталось обычное фото. Лучше переснять: товар целиком в рамке, на ровном фоне.", true);
+    }).then(function () { e.busy = false; if (E[p.id] === e) { refreshPhoto(p); refreshBar(); } });
+  }
+
+  function refreshPhoto(p) { var b = document.querySelector('[data-id="' + p.id + '"] .photo'); if (b) { renderPhoto(b, p); mark(p); } }
+  // Меняем только описание и статус, чтобы не сбить ввод цены.
+  function refreshRow(p) {
+    var row = document.querySelector('[data-id="' + p.id + '"]'); if (!row) return;
+    renderStatus(row.querySelector(".prod__status"), p);
+    infoForm(row.querySelector(".info"), p, row); refreshPhoto(p);
+    var price = row.querySelector(".prod__fields .fld"); price.firstChild.textContent = priceLabel(p);
+  }
+  function renderStatus(box, p) {
+    var s = E[p.id].status; box.hidden = !s; if (!s) return;
+    box.textContent = s.text; box.classList.toggle("bad", !!s.bad);
+  }
+  function priceLabel(p) { return E[p.id].info.unit === "kg" ? "Цена за кг, €" : "Цена, €"; }
 
   // Что получится у товара после правки (те же поля, что в каталоге).
   function result(id) {
@@ -167,7 +262,9 @@
     var bad = errors();
     $("bar").hidden = !parts.length;
     $("bar-text").textContent = bad ? "Заполните или исправьте поля, выделенные красным (" + bad + ")" : "Не опубликовано: " + parts.join(", ");
-    $("publish").disabled = !!bad;
+    var busy = allProducts().some(function (p) { return E[p.id].busy && !E[p.id].removed; });
+    if (busy && !bad) $("bar-text").textContent = "Обрабатываю фото…";
+    $("publish").disabled = !!bad || busy;
   }
 
   // ---------- товары ----------
@@ -207,14 +304,18 @@
     inp.onchange = function () {
       var file = inp.files[0]; if (!file) return;
       squarePhoto(file).then(function (data) {
-        var path = "img/products/" + p.id.toLowerCase().replace(/[^a-z0-9_-]/g, "") + "-" + Date.now().toString(36) + ".jpg";
-        if (e.photo && photos[e.photo]) delete photos[e.photo];
-        photos[path] = data; e.photo = path;
+        setPhoto(p, data); e.white = false; e.original = null;
         renderPhoto(box, p); mark(p); refreshBar();
       }).catch(function () { toast("Не получилось открыть это фото. Попробуйте JPG или PNG.", true); });
     };
     up.appendChild(inp); btns.appendChild(up);
     if (e.photo) {
+      var wb = el("button", null, e.busy ? "Убираю фон…" : e.white ? "Вернуть фон" : "Белый фон"); wb.type = "button"; wb.disabled = !!e.busy;
+      wb.onclick = function () {
+        if (e.white) { setPhoto(p, e.original); e.white = false; } else whiten(p);
+        renderPhoto(box, p); mark(p); refreshBar();
+      };
+      btns.appendChild(wb);
       var rm = el("button", null, "Убрать"); rm.type = "button";
       rm.onclick = function () { if (photos[e.photo]) delete photos[e.photo]; e.photo = ""; renderPhoto(box, p); mark(p); refreshBar(); };
       btns.appendChild(rm);
@@ -296,7 +397,7 @@
     var uf = el("label", "fld", "Как продаётся"), us = el("select");
     [["pcs", "поштучно"], ["kg", "на вес (цена за кг)"]].forEach(function (u) { var x = el("option", null, u[1]); x.value = u[0]; us.appendChild(x); });
     us.value = i.unit;
-    us.onchange = function () { i.unit = us.value; row.querySelector(".prod__fields .fld").firstChild.textContent = i.unit === "kg" ? "Цена за кг, €" : "Цена, €"; mark(p); refreshBar(); };
+    us.onchange = function () { i.unit = us.value; row.querySelector(".prod__fields .fld").firstChild.textContent = priceLabel(p); mark(p); refreshBar(); };
     uf.appendChild(us); box.appendChild(uf);
     text("Значок, пока нет фото", function () { return i.emoji; }, function (v) { i.emoji = v; renderPhoto(row.querySelector(".photo"), p); }, false, "fld--tiny");
     if (topCat(i.cat) && topCat(i.cat).id === "alcohol") box.appendChild(el("p", "hint info__note", "Алкоголь: на сайте будет отметка 18+, при заказе покупатель подтвердит возраст."));
@@ -327,8 +428,8 @@
     var del = el("button", "btn btn--ghost btn--small btn--danger", "Удалить"); del.type = "button";
     acts.appendChild(edit); acts.appendChild(del); top.appendChild(acts);
     body.appendChild(top);
+    var st = el("p", "prod__status"); renderStatus(st, p); body.appendChild(st);
     var info = el("div", "info"); info.hidden = !e.open;
-    body.appendChild(info);
     edit.onclick = function () {
       e.open = !e.open; info.hidden = !e.open; edit.textContent = e.open ? "Свернуть" : "✏️ Название и раздел";
     };
@@ -339,7 +440,7 @@
     };
     var fields = el("div", "prod__fields");
     var sale = el("div", "sale");
-    var pf = priceInput(e.info.unit === "kg" ? "Цена за кг, €" : "Цена, €", e.regular, function (v) {
+    var pf = priceInput(priceLabel(p), e.regular, function (v) {
       e.regular = v; renderSale(sale, p); mark(p); refreshBar();
     });
     if (e.regular == null) pf.querySelector("input").classList.add("bad");
@@ -356,6 +457,7 @@
     nc.appendChild(nb); nc.appendChild(document.createTextNode("Новинка")); fields.appendChild(nc);
     body.appendChild(fields);
     renderSale(sale, p); body.appendChild(sale);
+    body.appendChild(info);
     row.appendChild(body);
     infoForm(info, p, row);
     if (productChanged(p)) row.classList.add("changed");
@@ -590,7 +692,8 @@
   $("bulk-apply").onclick = function () { bulk(true); };
   $("bulk-clear").onclick = function () { bulk(false); };
   $("publish").onclick = publish;
-  $("add-product").onclick = newProduct;
+  $("add-product").onclick = function () { newProduct(); };
+  $("scan-product").onclick = scanProduct;
   $("discard").onclick = function () { if (confirm("Отменить все неопубликованные изменения?")) { load(C); renderAll(); } };
   window.addEventListener("beforeunload", function (ev) { if (C && !$("bar").hidden) { ev.preventDefault(); ev.returnValue = ""; } });
 
