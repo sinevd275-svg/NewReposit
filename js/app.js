@@ -247,6 +247,7 @@
       "@context": "https://schema.org",
       "@type": "GroceryStore",
       name: S.name,
+      alternateName: ["TEREMOK", "Teremok", "Teremok Alicante", "Теремок"],
       image: new URL(S.logo, location.href).href,
       url: S.siteUrl || location.origin + "/",
       telephone: S.phone || undefined,
