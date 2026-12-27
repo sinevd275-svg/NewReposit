@@ -3,26 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TEREMOK · Supermercado ruso y ucraniano en Alicante</title>
-  <meta name="description" content="TEREMOK — supermercado de productos rusos y ucranianos en Alicante. Русские и украинские продукты в Аликанте. Українські продукти в Аліканте.">
-  <meta name="theme-color" content="#1f4d3a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <title>TEPEMOK · Supermercado de productos del Este de Europa en Alicante</title>
+  <meta name="description" content="Supermercado TEPEMOK en Alicante: productos ucranianos, polacos, bálticos, rusos, armenios y georgianos. C. José Gutiérrez Petén, 45. Tienda online con entrega a domicilio.">
+  <meta name="theme-color" content="#116840">
+  <link rel="canonical" href="https://tepemokalicante.es/">
+  <link rel="alternate" hreflang="es" href="https://tepemokalicante.es/">
+  <link rel="alternate" hreflang="en" href="https://tepemokalicante.es/?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://tepemokalicante.es/?lang=ru">
+  <link rel="alternate" hreflang="uk" href="https://tepemokalicante.es/?lang=uk">
+  <link rel="alternate" hreflang="x-default" href="https://tepemokalicante.es/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TEPEMOK">
+  <meta property="og:title" content="TEPEMOK · Supermercado de productos del Este de Europa en Alicante">
+  <meta property="og:description" content="Supermercado TEPEMOK en Alicante: productos ucranianos, polacos, bálticos, rusos, armenios y georgianos. C. José Gutiérrez Petén, 45. Tienda online con entrega a domicilio.">
+  <meta property="og:url" content="https://tepemokalicante.es/">
+  <meta property="og:image" content="https://tepemokalicante.es/img/logo.png">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fonts.css">
 </head>
 <body>
   <header class="header">
     <div class="wrap header__inner">
       <a class="brand" href="#top">
-        <img class="brand__logo" id="logo" src="img/logo.svg" alt="">
-        <span class="brand__name" data-store="name"></span>
+        <img class="brand__word" src="img/logo-word.png" alt="Теремок · TEPEMOK" width="500" height="120">
       </a>
       <nav class="nav" aria-label="Menu">
+        <a href="shop.html" class="nav__shop" data-i18n="navShop">Tienda online</a>
         <a href="#assortment" data-i18n="navAssortment">Productos</a>
         <a href="#directions" data-i18n="navDirections">Cómo llegar</a>
         <a href="#contacts" data-i18n="navContacts">Contacto</a>
       </nav>
       <div class="lang" role="group" aria-label="Idioma / Язык / Мова">
         <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="uk">UA</button>
       </div>
@@ -32,14 +51,15 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero__inner">
-        <img class="hero__logo" id="hero-logo" src="img/logo.svg" alt="">
+        <img class="hero__logo" id="hero-logo" src="img/logo.png" alt="">
         <div>
           <h1 class="hero__title" data-store="name"></h1>
           <p class="hero__tagline" id="tagline"></p>
           <p class="status" id="status"></p>
           <p class="hero__address"><span aria-hidden="true">📍</span> <span id="hero-address"></span></p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="#directions" data-i18n="ctaDirections">Cómo llegar</a>
+            <a class="btn btn--primary" href="shop.html" data-i18n="ctaShop">Pedir a domicilio</a>
+            <a class="btn" href="#directions" data-i18n="ctaDirections">Cómo llegar</a>
             <a class="btn" id="cta-call" href="#"><span aria-hidden="true">📞</span> <span data-i18n="ctaCall">Llamar</span></a>
             <a class="btn btn--wa" id="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
           </div>
@@ -49,8 +69,10 @@
 
     <section class="section" id="assortment">
       <div class="wrap">
-        <h2 data-i18n="assortmentTitle">Nuestros productos</h2>
-        <p class="note" data-i18n="assortmentNote"></p>
+        <div class="panel">
+          <h2 data-i18n="assortmentTitle">Nuestros productos</h2>
+          <p class="note" data-i18n="assortmentNote"></p>
+        </div>
         <div class="grid" id="assortment-grid"></div>
       </div>
     </section>
@@ -61,7 +83,8 @@
         <p class="landmark"><span aria-hidden="true">📍</span> <strong id="dir-address"></strong><br><span id="landmark"></span></p>
 
         <div class="map">
-          <iframe id="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe id="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+          <button type="button" class="map__load" id="map-load"><span aria-hidden="true">🗺️</span> <span data-i18n="showMap">Mostrar mapa</span><small data-i18n="mapNote">Google Maps puede usar cookies</small></button>
         </div>
         <div class="navlinks">
           <a class="btn btn--primary" id="nav-google" target="_blank" rel="noopener"><span aria-hidden="true">🧭</span> <span data-i18n="openGoogle">Google Maps</span></a>
@@ -88,7 +111,9 @@
               <button type="button" class="link" id="copy-address" data-i18n="copy">Copiar dirección</button>
             </dd>
             <dt data-i18n="phone" id="c-phone-label">Teléfono</dt>
-            <dd id="c-phone-wrap"><a id="c-phone" href="#"></a></dd>
+            <dd id="c-phone-wrap"><a id="c-phone" href="#"></a><span id="c-phone2-wrap" hidden><br><a id="c-phone2" href="#"></a></span></dd>
+            <dt id="c-email-label">E-mail</dt>
+            <dd id="c-email-wrap"><a id="c-email" href="#"></a></dd>
           </dl>
           <div id="social-block">
             <h3 data-i18n="writeUs">Escríbanos</h3>
@@ -106,10 +131,17 @@
   <footer class="footer">
     <div class="wrap">
       <p><strong data-store="name"></strong> · <span data-i18n="footer"></span></p>
+      <p class="footer__links">
+        <a href="legal.html#terms" data-i18n="legalTerms">Condiciones de venta</a>
+        <a href="legal.html#privacy" data-i18n="legalPrivacy">Privacidad</a>
+        <a href="legal.html#cookies">Cookies</a>
+        <a href="legal.html#legal">Aviso legal</a>
+      </p>
       <p>© <span id="year"></span></p>
     </div>
   </footer>
 
+  <script src="js/seo.js"></script>
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>

@@ -1,0 +1,850 @@
+{
+  "_comment": "КАТАЛОГ МАГАЗИНА. Цены в евроцентах (199 = 1,99 €). unit: pcs — штука, kg — на вес (цена за кг). oldPrice — старая цена для акции. new: true — бейдж «Новинка». Сейчас это ПРИМЕРЫ, замените на реальные товары. adult: true — алкоголь, при заказе нужно подтвердить возраст 18+.",
+  "_demo": "demo: true — заказы в Telegram помечены как тестовые (плашки «Демо» на сайте больше нет). Перед запуском поставить false.",
+  "demo": true,
+  "currency": "EUR",
+  "delivery": {
+    "_comment": "Зоны доставки по почтовым индексам. Всё это ПРИМЕРНЫЕ значения, уточнить у магазина.",
+    "minOrder": 2000,
+    "zones": [
+      {
+        "id": "center",
+        "name": {
+          "es": "Alicante ciudad",
+          "ru": "Аликанте, город",
+          "uk": "Аліканте, місто",
+          "en": "Alicante city"
+        },
+        "postalPrefixes": [
+          "0300",
+          "0301"
+        ],
+        "fee": 390,
+        "freeFrom": 5000
+      },
+      {
+        "id": "near",
+        "name": {
+          "es": "San Vicente, San Juan, El Campello",
+          "ru": "Сан-Висенте, Сан-Хуан, Эль-Кампельо",
+          "uk": "Сан-Вісенте, Сан-Хуан, Ель-Кампельо",
+          "en": "San Vicente, San Juan, El Campello"
+        },
+        "postalPrefixes": [
+          "03550",
+          "03560",
+          "03690",
+          "03110"
+        ],
+        "fee": 590,
+        "freeFrom": 7000
+      }
+    ],
+    "slots": [
+      "10:00-13:00",
+      "13:00-16:00",
+      "16:00-19:00",
+      "19:00-21:00"
+    ],
+    "iva": 21
+  },
+  "categories": [
+    {
+      "id": "dairy",
+      "icon": "🥛",
+      "name": {
+        "es": "Lácteos",
+        "ru": "Молочные продукты",
+        "uk": "Молочні продукти",
+        "en": "Dairy"
+      },
+      "iva": 4
+    },
+    {
+      "id": "tvorog",
+      "parent": "dairy",
+      "name": {
+        "es": "Requesón y kéfir",
+        "ru": "Творог и кефир",
+        "uk": "Сир і кефір",
+        "en": "Tvorog and kefir"
+      }
+    },
+    {
+      "id": "cheese",
+      "parent": "dairy",
+      "name": {
+        "es": "Quesos",
+        "ru": "Сыры",
+        "uk": "Сири",
+        "en": "Cheese"
+      }
+    },
+    {
+      "id": "meat",
+      "icon": "🥓",
+      "name": {
+        "es": "Embutidos",
+        "ru": "Колбасы и мясо",
+        "uk": "Ковбаси та м'ясо",
+        "en": "Sausages and meat"
+      },
+      "iva": 10
+    },
+    {
+      "id": "fish",
+      "icon": "🐟",
+      "name": {
+        "es": "Pescado y caviar",
+        "ru": "Рыба и икра",
+        "uk": "Риба та ікра",
+        "en": "Fish and caviar"
+      },
+      "iva": 10
+    },
+    {
+      "id": "pantry",
+      "icon": "🥫",
+      "name": {
+        "es": "Despensa",
+        "ru": "Бакалея",
+        "uk": "Бакалія",
+        "en": "Pantry"
+      }
+    },
+    {
+      "id": "grain",
+      "parent": "pantry",
+      "name": {
+        "es": "Cereales y alforfón",
+        "ru": "Крупы и гречка",
+        "uk": "Крупи та гречка",
+        "en": "Grains and buckwheat"
+      },
+      "iva": 4
+    },
+    {
+      "id": "canned",
+      "parent": "pantry",
+      "name": {
+        "es": "Conservas",
+        "ru": "Консервы",
+        "uk": "Консерви",
+        "en": "Canned food"
+      },
+      "iva": 10
+    },
+    {
+      "id": "bakery",
+      "icon": "🍞",
+      "name": {
+        "es": "Panadería",
+        "ru": "Хлеб и выпечка",
+        "uk": "Хліб і випічка",
+        "en": "Bread and pastries"
+      },
+      "iva": 4
+    },
+    {
+      "id": "frozen",
+      "icon": "🥟",
+      "name": {
+        "es": "Congelados",
+        "ru": "Заморозка",
+        "uk": "Заморожені",
+        "en": "Frozen"
+      },
+      "iva": 10
+    },
+    {
+      "id": "sweets",
+      "icon": "🍬",
+      "name": {
+        "es": "Dulces",
+        "ru": "Сладости",
+        "uk": "Солодощі",
+        "en": "Sweets"
+      },
+      "iva": 10
+    },
+    {
+      "id": "drinks",
+      "icon": "🥤",
+      "name": {
+        "es": "Bebidas",
+        "ru": "Напитки",
+        "uk": "Напої",
+        "en": "Drinks"
+      },
+      "iva": 10
+    },
+    {
+      "id": "alcohol",
+      "icon": "🍷",
+      "name": {
+        "es": "Bebidas alcohólicas",
+        "en": "Alcoholic drinks",
+        "ru": "Алкогольные напитки",
+        "uk": "Алкогольні напої"
+      },
+      "iva": 21
+    },
+    {
+      "id": "vodka",
+      "parent": "alcohol",
+      "name": {
+        "es": "Vodka",
+        "en": "Vodka",
+        "ru": "Водка",
+        "uk": "Горілка"
+      }
+    },
+    {
+      "id": "beer",
+      "parent": "alcohol",
+      "name": {
+        "es": "Cerveza",
+        "en": "Beer",
+        "ru": "Пиво",
+        "uk": "Пиво"
+      }
+    },
+    {
+      "id": "wine",
+      "parent": "alcohol",
+      "name": {
+        "es": "Vino y cava",
+        "en": "Wine and sparkling",
+        "ru": "Вино и игристое",
+        "uk": "Вино та ігристе"
+      }
+    },
+    {
+      "id": "snacks",
+      "icon": "🥨",
+      "name": {
+        "es": "Snacks",
+        "en": "Snacks",
+        "ru": "Снэки",
+        "uk": "Снеки"
+      },
+      "iva": 10
+    },
+    {
+      "id": "chips",
+      "parent": "snacks",
+      "name": {
+        "es": "Patatas fritas",
+        "en": "Crisps",
+        "ru": "Чипсы",
+        "uk": "Чипси"
+      }
+    },
+    {
+      "id": "croutons",
+      "parent": "snacks",
+      "name": {
+        "es": "Picatostes",
+        "en": "Croutons",
+        "ru": "Сухарики",
+        "uk": "Сухарики"
+      }
+    },
+    {
+      "id": "sticks",
+      "parent": "snacks",
+      "name": {
+        "es": "Palitos",
+        "en": "Sticks",
+        "ru": "Палочки",
+        "uk": "Палички"
+      }
+    },
+    {
+      "id": "seeds",
+      "parent": "snacks",
+      "name": {
+        "es": "Semillas y frutos secos",
+        "en": "Seeds and nuts",
+        "ru": "Семечки и орехи",
+        "uk": "Насіння та горіхи"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "nmy338gjb",
+      "price": 1495,
+      "new": true,
+      "photo": "img/products/nmy338gjb-my338ixe.jpg",
+      "cat": "sweets",
+      "brand": "Bob Snail",
+      "emoji": "🍬",
+      "unit": "pcs",
+      "pack": "145 g",
+      "name": {
+        "es": "Regalo Navidad",
+        "en": "fruit & berries",
+        "ru": "Подарок",
+        "uk": "з фруктами та ягодами"
+      }
+    },
+    {
+      "id": "p001",
+      "cat": "tvorog",
+      "brand": "Prostokvashino",
+      "emoji": "🥛",
+      "price": 349,
+      "unit": "pcs",
+      "pack": "500 g",
+      "new": true,
+      "name": {
+        "es": "Requesón tvorog 9%",
+        "ru": "Творог 9%",
+        "uk": "Сир кисломолочний 9%",
+        "en": "Tvorog 9%"
+      }
+    },
+    {
+      "id": "p002",
+      "cat": "tvorog",
+      "brand": "Galychyna",
+      "emoji": "🥛",
+      "price": 269,
+      "oldPrice": 299,
+      "unit": "pcs",
+      "pack": "1 l",
+      "name": {
+        "es": "Kéfir 2,5%",
+        "ru": "Кефир 2,5%",
+        "uk": "Кефір 2,5%",
+        "en": "Kefir 2.5%"
+      },
+      "iva": 10
+    },
+    {
+      "id": "p003",
+      "cat": "cheese",
+      "brand": "Komo",
+      "emoji": "🧀",
+      "price": 1490,
+      "unit": "kg",
+      "name": {
+        "es": "Queso Rossiyskiy",
+        "ru": "Сыр «Российский»",
+        "uk": "Сир «Російський»",
+        "en": "Rossiyskiy cheese"
+      }
+    },
+    {
+      "id": "p004",
+      "cat": "meat",
+      "brand": "Alan",
+      "emoji": "🥓",
+      "price": 1890,
+      "unit": "kg",
+      "name": {
+        "es": "Salchichón doktorskaya",
+        "ru": "Колбаса «Докторская»",
+        "uk": "Ковбаса «Лікарська»",
+        "en": "Doktorskaya sausage"
+      }
+    },
+    {
+      "id": "p005",
+      "cat": "meat",
+      "brand": "Glob",
+      "emoji": "🥓",
+      "price": 1290,
+      "oldPrice": 1490,
+      "unit": "kg",
+      "name": {
+        "es": "Salo (tocino curado)",
+        "ru": "Сало солёное",
+        "uk": "Сало солоне",
+        "en": "Salted salo"
+      }
+    },
+    {
+      "id": "p006",
+      "cat": "fish",
+      "brand": "Santa Bremor",
+      "emoji": "🐟",
+      "price": 459,
+      "unit": "pcs",
+      "pack": "250 g",
+      "name": {
+        "es": "Arenque en aceite",
+        "ru": "Сельдь в масле",
+        "uk": "Оселедець в олії",
+        "en": "Herring in oil"
+      }
+    },
+    {
+      "id": "p007",
+      "cat": "fish",
+      "brand": "Tunaicha",
+      "emoji": "🍣",
+      "price": 1590,
+      "unit": "pcs",
+      "pack": "100 g",
+      "new": true,
+      "name": {
+        "es": "Caviar rojo de salmón",
+        "ru": "Икра красная лососевая",
+        "uk": "Ікра червона лососева",
+        "en": "Red salmon caviar"
+      }
+    },
+    {
+      "id": "p008",
+      "cat": "grain",
+      "brand": "Uvelka",
+      "emoji": "🌾",
+      "price": 289,
+      "unit": "pcs",
+      "pack": "800 g",
+      "name": {
+        "es": "Alforfón",
+        "ru": "Гречка ядрица",
+        "uk": "Гречка",
+        "en": "Buckwheat"
+      }
+    },
+    {
+      "id": "p009",
+      "cat": "grain",
+      "brand": "Mistral",
+      "emoji": "🌾",
+      "price": 219,
+      "unit": "pcs",
+      "pack": "500 g",
+      "name": {
+        "es": "Sémola de trigo",
+        "ru": "Манная крупа",
+        "uk": "Манна крупа",
+        "en": "Semolina"
+      }
+    },
+    {
+      "id": "p010",
+      "cat": "canned",
+      "brand": "Kukhmaster",
+      "emoji": "🥒",
+      "price": 329,
+      "oldPrice": 379,
+      "unit": "pcs",
+      "pack": "920 ml",
+      "name": {
+        "es": "Pepinillos en salmuera",
+        "ru": "Огурцы маринованные",
+        "uk": "Огірки мариновані",
+        "en": "Pickled cucumbers"
+      }
+    },
+    {
+      "id": "p011",
+      "cat": "canned",
+      "brand": "Torchyn",
+      "emoji": "🥫",
+      "price": 249,
+      "unit": "pcs",
+      "pack": "500 g",
+      "name": {
+        "es": "Caviar de calabacín",
+        "ru": "Кабачковая икра",
+        "uk": "Кабачкова ікра",
+        "en": "Squash caviar"
+      }
+    },
+    {
+      "id": "p012",
+      "cat": "bakery",
+      "brand": "Teremok",
+      "emoji": "🍞",
+      "price": 299,
+      "unit": "pcs",
+      "pack": "700 g",
+      "new": true,
+      "name": {
+        "es": "Pan de centeno Borodinsky",
+        "ru": "Хлеб «Бородинский»",
+        "uk": "Хліб «Бородинський»",
+        "en": "Borodinsky rye bread"
+      }
+    },
+    {
+      "id": "p013",
+      "cat": "frozen",
+      "brand": "Sibirskaya",
+      "emoji": "🥟",
+      "price": 599,
+      "unit": "pcs",
+      "pack": "800 g",
+      "name": {
+        "es": "Pelmeni de carne",
+        "ru": "Пельмени мясные",
+        "uk": "Пельмені м'ясні",
+        "en": "Meat pelmeni"
+      }
+    },
+    {
+      "id": "p014",
+      "cat": "frozen",
+      "brand": "Teremok",
+      "emoji": "🥟",
+      "price": 549,
+      "oldPrice": 629,
+      "unit": "pcs",
+      "pack": "1 kg",
+      "name": {
+        "es": "Vareniki de patata",
+        "ru": "Вареники с картошкой",
+        "uk": "Вареники з картоплею",
+        "en": "Potato vareniki"
+      }
+    },
+    {
+      "id": "p015",
+      "cat": "sweets",
+      "brand": "Roshen",
+      "emoji": "🍫",
+      "price": 1190,
+      "unit": "kg",
+      "name": {
+        "es": "Bombones a granel",
+        "ru": "Конфеты развесные",
+        "uk": "Цукерки вагові",
+        "en": "Loose chocolates"
+      }
+    },
+    {
+      "id": "p016",
+      "cat": "sweets",
+      "brand": "Korovka",
+      "emoji": "🍬",
+      "price": 359,
+      "unit": "pcs",
+      "pack": "250 g",
+      "name": {
+        "es": "Caramelos de leche",
+        "ru": "Конфеты «Коровка»",
+        "uk": "Цукерки «Корівка»",
+        "en": "Korovka milk sweets"
+      }
+    },
+    {
+      "id": "p017",
+      "cat": "drinks",
+      "brand": "Ochakovo",
+      "emoji": "🥤",
+      "price": 279,
+      "unit": "pcs",
+      "pack": "1,5 l",
+      "name": {
+        "es": "Kvas",
+        "ru": "Квас",
+        "uk": "Квас",
+        "en": "Kvass"
+      },
+      "iva": 21
+    },
+    {
+      "id": "p018",
+      "cat": "drinks",
+      "brand": "Borjomi",
+      "emoji": "💧",
+      "price": 239,
+      "unit": "pcs",
+      "pack": "0,5 l",
+      "new": true,
+      "name": {
+        "es": "Agua mineral",
+        "ru": "Минеральная вода",
+        "uk": "Мінеральна вода",
+        "en": "Mineral water"
+      }
+    },
+    {
+      "id": "a01",
+      "cat": "vodka",
+      "brand": "Ukrainian Spirit",
+      "emoji": "🍸",
+      "price": 1490,
+      "unit": "pcs",
+      "pack": "0,7 l · 40%",
+      "name": {
+        "es": "Vodka \"Premium\"",
+        "en": "Premium vodka",
+        "ru": "Водка «Премиум»",
+        "uk": "Горілка «Преміум»"
+      },
+      "adult": true
+    },
+    {
+      "id": "a02",
+      "cat": "vodka",
+      "brand": "Kozak",
+      "emoji": "🍸",
+      "price": 990,
+      "unit": "pcs",
+      "pack": "0,5 l · 40%",
+      "name": {
+        "es": "Vodka \"Classic\"",
+        "en": "Classic vodka",
+        "ru": "Водка «Классическая»",
+        "uk": "Горілка «Класична»"
+      },
+      "adult": true,
+      "new": true
+    },
+    {
+      "id": "a03",
+      "cat": "vodka",
+      "brand": "Hlebniy Dar",
+      "emoji": "🍸",
+      "price": 1090,
+      "unit": "pcs",
+      "pack": "0,5 l · 40%",
+      "name": {
+        "es": "Vodka de centeno",
+        "en": "Rye vodka",
+        "ru": "Водка ржаная",
+        "uk": "Горілка житня"
+      },
+      "adult": true
+    },
+    {
+      "id": "a04",
+      "cat": "vodka",
+      "brand": "Ukrainian Spirit",
+      "emoji": "🍸",
+      "price": 890,
+      "unit": "pcs",
+      "pack": "0,5 l · 38%",
+      "name": {
+        "es": "Vodka de hierba de bisonte \"Zubrivka\"",
+        "en": "Bison grass vodka \"Zubrivka\"",
+        "ru": "Водка «Зубровка»",
+        "uk": "Горілка «Зубрівка»"
+      },
+      "adult": true,
+      "oldPrice": 1050
+    },
+    {
+      "id": "a05",
+      "cat": "beer",
+      "brand": "Lvivske",
+      "emoji": "🍺",
+      "price": 249,
+      "unit": "pcs",
+      "pack": "0,5 l · 8%",
+      "name": {
+        "es": "Cerveza negra \"Porter\"",
+        "en": "Porter dark beer",
+        "ru": "Пиво «Портер»",
+        "uk": "Пиво «Портер»"
+      },
+      "adult": true
+    },
+    {
+      "id": "a06",
+      "cat": "beer",
+      "brand": "Kozel",
+      "emoji": "🍺",
+      "price": 159,
+      "unit": "pcs",
+      "pack": "0,33 l · 4,6%",
+      "name": {
+        "es": "Cerveza \"Lager Premium\"",
+        "en": "Premium lager",
+        "ru": "Пиво «Лагер Премиум»",
+        "uk": "Пиво «Лагер Преміум»"
+      },
+      "adult": true
+    },
+    {
+      "id": "a07",
+      "cat": "beer",
+      "brand": "Lvivske",
+      "emoji": "🍺",
+      "price": 169,
+      "unit": "pcs",
+      "pack": "0,45 l · 0,0%",
+      "name": {
+        "es": "Cerveza sin alcohol \"1715\"",
+        "en": "Alcohol-free beer \"1715\"",
+        "ru": "Пиво безалкогольное «1715»",
+        "uk": "Пиво безалкогольне «1715»"
+      },
+      "new": true,
+      "iva": 10
+    },
+    {
+      "id": "a08",
+      "cat": "wine",
+      "brand": "Sovetskoe Igristoe",
+      "emoji": "🍾",
+      "price": 790,
+      "unit": "pcs",
+      "pack": "0,75 l · 10,5%",
+      "name": {
+        "es": "Espumoso semidulce",
+        "en": "Semi-sweet sparkling wine",
+        "ru": "Игристое полусладкое",
+        "uk": "Ігристе напівсолодке"
+      },
+      "adult": true
+    },
+    {
+      "id": "a09",
+      "cat": "wine",
+      "brand": "AnFePur",
+      "emoji": "🍷",
+      "price": 590,
+      "unit": "pcs",
+      "pack": "0,75 l · 13,5%",
+      "name": {
+        "es": "Vino rosado seco",
+        "en": "Dry rosé wine",
+        "ru": "Вино розовое сухое",
+        "uk": "Вино рожеве сухе"
+      },
+      "adult": true,
+      "oldPrice": 690
+    },
+    {
+      "id": "s01",
+      "cat": "chips",
+      "brand": "Lyuks",
+      "emoji": "🥔",
+      "price": 229,
+      "unit": "pcs",
+      "pack": "125 g",
+      "name": {
+        "es": "Patatas fritas sabor pimentón",
+        "en": "Paprika crisps",
+        "ru": "Чипсы со вкусом паприки",
+        "uk": "Чипси зі смаком паприки"
+      }
+    },
+    {
+      "id": "s02",
+      "cat": "chips",
+      "brand": "Lyuks",
+      "emoji": "🥔",
+      "price": 229,
+      "unit": "pcs",
+      "pack": "125 g",
+      "name": {
+        "es": "Patatas fritas sabor crema agria y hierbas",
+        "en": "Sour cream and herb crisps",
+        "ru": "Чипсы «Сметана и зелень»",
+        "uk": "Чипси «Сметана та зелень»"
+      },
+      "new": true
+    },
+    {
+      "id": "s03",
+      "cat": "chips",
+      "brand": "Lyuks",
+      "emoji": "🥔",
+      "price": 229,
+      "unit": "pcs",
+      "pack": "125 g",
+      "name": {
+        "es": "Patatas fritas sabor beicon",
+        "en": "Bacon crisps",
+        "ru": "Чипсы со вкусом бекона",
+        "uk": "Чипси зі смаком бекону"
+      },
+      "oldPrice": 269
+    },
+    {
+      "id": "s04",
+      "cat": "croutons",
+      "brand": "Flint",
+      "emoji": "🍞",
+      "price": 119,
+      "unit": "pcs",
+      "pack": "90 g",
+      "name": {
+        "es": "Picatostes de centeno sabor carne picante",
+        "en": "Spicy jerky rye croutons",
+        "ru": "Сухарики ржаные со вкусом острого мяса",
+        "uk": "Сухарики житні зі смаком гострого м'яса"
+      }
+    },
+    {
+      "id": "s05",
+      "cat": "croutons",
+      "brand": "7 Days",
+      "emoji": "🍞",
+      "price": 249,
+      "unit": "pcs",
+      "pack": "150 g",
+      "name": {
+        "es": "Pan tostado \"Bake Rolls\" sabor beicon",
+        "en": "\"Bake Rolls\" bacon toasts",
+        "ru": "Хлебцы «Bake Rolls» с беконом",
+        "uk": "Хлібці «Bake Rolls» з беконом"
+      }
+    },
+    {
+      "id": "s06",
+      "cat": "sticks",
+      "brand": "Croco",
+      "emoji": "🥖",
+      "price": 219,
+      "unit": "pcs",
+      "pack": "250 g",
+      "name": {
+        "es": "Palitos de pan con sal",
+        "en": "Salted bread sticks",
+        "ru": "Соломка солёная",
+        "uk": "Соломка солона"
+      }
+    },
+    {
+      "id": "s07",
+      "cat": "sticks",
+      "brand": "Teremok",
+      "emoji": "🌽",
+      "price": 189,
+      "unit": "pcs",
+      "pack": "100 g",
+      "name": {
+        "es": "Palitos de maíz dulces",
+        "en": "Sweet corn sticks",
+        "ru": "Кукурузные палочки сладкие",
+        "uk": "Кукурудзяні палички солодкі"
+      },
+      "new": true
+    },
+    {
+      "id": "s08",
+      "cat": "seeds",
+      "brand": "Teremok",
+      "emoji": "🌻",
+      "price": 249,
+      "unit": "pcs",
+      "pack": "300 g",
+      "name": {
+        "es": "Pipas de girasol tostadas",
+        "en": "Roasted sunflower seeds",
+        "ru": "Семечки жареные",
+        "uk": "Насіння смажене"
+      }
+    }
+  ],
+  "ivaDefault": 10,
+  "_ivaNote": "IVA: ставка по умолчанию ivaDefault, у категории поле iva (наследуется подкатегориями), у товара iva перекрывает категорию. Цены в каталоге конечные, с IVA. Ставки проверить у гестора.",
+  "legal": {
+    "holder": "Max Blumberg Shaydullin",
+    "nif": "04716300N",
+    "domicile": "Calle José Gutiérrez Petén, 45, local TEPEMOK",
+    "email": "tepemokalicante@gmail.com",
+    "phone": "611409119",
+    "updated": "2026-12-18"
+  }
+}
